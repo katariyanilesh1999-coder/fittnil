@@ -1,0 +1,2397 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#00B86B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>HealthifyVeg OS 120Hz PRO — Safe-Boot Edition</title>
+  <style>
+    /* =========================================================================
+       HEALTHIFYVEG OS 120Hz PRO (SAFE-BOOT EDITION)
+       Zero-Dependency • 100% Offline • GPU-Composited 120FPS • Android Safe
+       ========================================================================= */
+    :root {
+      --bg: #F4F7F5;
+      --card: #FFFFFF;
+      --alt: #EEF3F0;
+      --border: #E6ECE8;
+      --text: #111827;
+      --muted: #5F6B66;
+      --emerald: #00B86B;
+      --emerald-soft: rgba(0, 184, 107, 0.12);
+      --emerald-grad: linear-gradient(135deg, #00B86B 0%, #059669 100%);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --coral: #EF4444;
+      --coral-soft: rgba(239, 68, 68, 0.14);
+      --sky: #0EA5E9;
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --indigo: #6366F1;
+      --indigo-soft: rgba(99, 102, 241, 0.14);
+      --hero-bg: linear-gradient(135deg, #064E3B 0%, #047857 100%);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.dark {
+      --bg: #0B0F0D;
+      --card: #141B17;
+      --alt: #1B2520;
+      --border: #25332C;
+      --text: #F3F7F5;
+      --muted: #93A59C;
+      --emerald: #00D47E;
+      --emerald-soft: rgba(0, 212, 126, 0.14);
+      --emerald-grad: linear-gradient(135deg, #00D47E 0%, #059669 100%);
+      --hero-bg: linear-gradient(135deg, #052E24 0%, #065F46 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    /* Native Vertical Scrolling Fix for Android Chrome */
+    html {
+      overflow-y: auto;
+      overflow-x: hidden;
+      height: auto;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    button, input, select, textarea, label { touch-action: manipulation; font-family: inherit; }
+    button { border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
+    .tab-nums { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .trunc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Global Error Recovery Banner */
+    .err-banner {
+      position: sticky; top: 0; z-index: 9999;
+      background: #991B1B; color: #fff; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* Layout Primitives */
+    .app-wrap { max-width: 780px; margin: 0 auto; padding: 12px 12px 130px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+
+    /* Horizontal Chip Scroll */
+    .hscroll {
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .hscroll::-webkit-scrollbar { display: none; }
+
+    /* Cards & 120FPS List Containment */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .card-alt {
+      background: var(--alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .list-item {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 64px;
+    }
+
+    /* Typography */
+    .h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+    .h3 { font-size: 13px; font-weight: 800; margin: 0; }
+    .xs { font-size: 11px; }
+    .xxs { font-size: 10px; }
+    .bold { font-weight: 700; }
+    .xbold { font-weight: 800; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      transition: transform 0.14s var(--spring), opacity 0.14s var(--spring);
+      will-change: transform;
+    }
+    .btn:active { transform: scale3d(0.96, 0.96, 1); }
+    .btn-primary { background: var(--emerald-grad); color: #fff; }
+    .btn-soft { background: var(--emerald-soft); color: var(--emerald); }
+    .btn-alt { background: var(--alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); }
+    .btn-coral { background: var(--coral-soft); color: var(--coral); }
+    .btn-sm { padding: 6px 10px; border-radius: 10px; font-size: 11px; }
+    .btn-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--alt); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+    .btn-full { width: 100%; }
+
+    .inp {
+      width: 100%; background: var(--alt); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 11px; font-size: 13px; outline: none;
+    }
+    .inp:focus { border-color: var(--emerald); }
+    textarea.inp { resize: vertical; min-height: 70px; }
+
+    /* Header & Bottom Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .topbar-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .logo-box { width: 32px; height: 32px; border-radius: 10px; background: var(--emerald-grad); color: #fff; font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .pill-em { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-am { background: var(--amber-soft); color: var(--amber); }
+    .pill-co { background: var(--coral-soft); color: var(--coral); }
+    .pill-sk { background: var(--sky-soft); color: var(--sky); }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px; z-index: 900;
+      overflow: visible !important;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; overflow: visible; }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; color: var(--muted); font-size: 10px; font-weight: 800; transition: transform 0.12s var(--spring); }
+    .nav-btn.active { color: var(--emerald); }
+    .nav-btn:active { transform: scale3d(0.92, 0.92, 1); }
+    .fab-wrap { display: flex; justify-content: center; align-items: center; overflow: visible; position: relative; z-index: 950; }
+    .fab {
+      width: 56px; height: 56px; border-radius: 50%; margin-top: -22px;
+      background: linear-gradient(135deg, #00C875, #009956); color: #fff;
+      border: 4px solid var(--bg);
+      box-shadow: 0 6px 18px rgba(0, 184, 107, 0.38);
+      font-size: 28px; font-weight: 800; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 960; pointer-events: auto; cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s var(--spring);
+      will-change: transform;
+    }
+    .fab:active { transform: scale3d(0.92, 0.92, 1); }
+    .chip { white-space: nowrap; padding: 7px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; background: var(--card); border: 1px solid var(--border); color: var(--muted); flex-shrink: 0; transition: transform 0.12s var(--spring); }
+    .chip.active { background: var(--emerald-grad); color: #fff; border-color: transparent; }
+    .chip:active { transform: scale3d(0.95, 0.95, 1); }
+
+    /* Progress Bars */
+    .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--alt); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s var(--spring); }
+
+    /* Hero Workout Card */
+    .hero-card { background: var(--hero-bg); color: #fff; border-radius: 18px; padding: 16px; }
+    .set-row { display: grid; grid-template-columns: 28px 1fr 64px 56px 38px; gap: 6px; align-items: center; padding: 6px; border-radius: 10px; background: var(--alt); border: 1px solid var(--border); }
+    .set-row.done { background: var(--emerald-soft); border-color: var(--emerald); }
+    .set-inp { width: 100%; padding: 6px 4px; text-align: center; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; outline: none; }
+    .set-chk { width: 34px; height: 30px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-weight: 900; font-size: 13px; }
+    .set-row.done .set-chk { background: var(--emerald); color: #fff; border-color: transparent; }
+
+    /* Stock Status Badges */
+    .st-btn { padding: 6px 10px; border-radius: 9px; font-size: 10px; font-weight: 800; min-width: 72px; text-align: center; transition: transform 0.12s var(--spring); }
+    .st-btn:active { transform: scale3d(0.94, 0.94, 1); }
+    .st-in { background: var(--emerald-soft); color: var(--emerald); }
+    .st-low { background: var(--amber-soft); color: var(--amber); }
+    .st-out { background: var(--coral-soft); color: var(--coral); }
+
+    /* Photo Grid & Comparison */
+    .photo-thumb { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; background: var(--alt); display: block; cursor: pointer; }
+    .photo-card { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+
+    /* Floating Rest Timer */
+    .rest-bar {
+      position: fixed; bottom: 74px; left: 12px; right: 12px; max-width: 420px; margin: 0 auto; z-index: 920;
+      background: #064E3B; color: #fff; border: 1px solid #10B981; border-radius: 16px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Bottom Sheet (GPU Composited & Scroll-Safe) */
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translate3d(0, 28px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .sheet-overlay {
+      display: none;
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15, 23, 20, 0.54);
+      align-items: flex-end; justify-content: center;
+    }
+    .sheet-overlay.open {
+      display: flex;
+      pointer-events: auto;
+    }
+    .sheet-box {
+      width: 100%; max-width: 520px; max-height: 82vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: var(--card); border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0; padding: 14px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      animation: sheetUp 0.22s var(--spring) both;
+      will-change: transform;
+    }
+    .sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: var(--border); margin: 0 auto 12px; }
+
+    /* Toast */
+    .toast-wrap { position: fixed; top: 58px; right: 12px; z-index: 2500; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+    .toast { padding: 8px 14px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 800; background: var(--emerald); transform: translate3d(0,0,0); animation: toastIn 0.2s var(--spring); }
+    @keyframes toastIn { from { opacity: 0; transform: translate3d(0, -10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+    /* 10x10 Body Fat Grid */
+    .bf-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; width: 108px; height: 108px; flex-shrink: 0; }
+    .bf-cell { border-radius: 2px; }
+
+    /* Login Screen */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .login-card { width: 100%; max-width: 420px; }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ==================== GLOBAL ERROR RECOVERY BANNER ==================== -->
+  <div id="errBanner" class="err-banner hidden">
+    <span id="errText">Recovered from a display error.</span>
+    <div class="row" style="flex-shrink:0;">
+      <button type="button" onclick="safeResetApp()" class="btn btn-sm" style="background:#fff;color:#991B1B;">Safe Reset</button>
+      <button type="button" onclick="document.getElementById('errBanner').classList.add('hidden')" style="color:#fff;font-weight:900;padding:4px 6px;">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== 1-TIME PERSISTENT LOGIN / ONBOARDING ==================== -->
+  <div id="loginView" class="login-wrap hidden">
+    <div class="card login-card stack">
+      <div style="text-align:center;">
+        <div class="logo-box" style="width:48px;height:48px;font-size:22px;margin:0 auto 8px;border-radius:14px;">H</div>
+        <h1 class="h1">Healthify<span style="color:var(--emerald)">Veg</span> OS <span class="xs" style="color:var(--emerald)">120Hz</span></h1>
+        <p class="xs muted" style="margin:4px 0 0;">Safe-Boot Edition • 100% Offline • Indian Veg Nutrition, Habits &amp; Gym</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="stack-sm">
+        <div class="grid-2">
+          <div><label class="xxs bold muted">Your Name *</label><input id="lName" class="inp" placeholder="e.g. Aarav" required /></div>
+          <div><label class="xxs bold muted">Goal Pace</label>
+            <select id="lGoal" class="inp">
+              <option value="steady">Steady (-0.5 kg/wk)</option>
+              <option value="aggressive">Aggressive (-1 kg/wk)</option>
+              <option value="mild">Mild (-0.25 kg/wk)</option>
+              <option value="maintain">Maintain</option>
+              <option value="gain">Lean Gain (+0.25 kg/wk)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div><label class="xxs bold muted">Age</label><input id="lAge" type="number" class="inp tab-nums" value="27" required /></div>
+          <div><label class="xxs bold muted">Height (cm)</label><input id="lHt" type="number" class="inp tab-nums" value="175" required /></div>
+          <div><label class="xxs bold muted">Weight (kg)</label><input id="lWt" type="number" step="0.1" class="inp tab-nums" value="76" required /></div>
+        </div>
+        <div class="grid-3">
+          <div><label class="xxs bold muted">Goal (kg)</label><input id="lGoalWt" type="number" step="0.1" class="inp tab-nums" value="68" required /></div>
+          <div><label class="xxs bold muted">Neck (cm)</label><input id="lNeck" type="number" step="0.5" class="inp tab-nums" value="38" required /></div>
+          <div><label class="xxs bold muted">Waist (cm)</label><input id="lWaist" type="number" step="0.5" class="inp tab-nums" value="86" required /></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="padding:12px;">Start My 120Hz Plan →</button>
+      </form>
+      <button type="button" onclick="quickStartGuest()" class="btn btn-soft btn-full">⚡ 1-Tap Quick Start</button>
+      <div style="text-align:center;border-top:1px solid var(--border);padding-top:10px;">
+        <label class="xs xbold" style="color:var(--emerald);cursor:pointer;">📂 Restore JSON Backup<input type="file" accept=".json" onchange="importJSON(event)" class="hidden" /></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="row" style="min-width:0;">
+          <div class="logo-box">H</div>
+          <div style="min-width:0;">
+            <div class="h3 trunc">Healthify<span style="color:var(--emerald)">Veg</span> OS</div>
+            <div id="hdrSub" class="xxs muted trunc tab-nums">Athlete</div>
+          </div>
+        </div>
+        <div class="row" style="flex-shrink:0;">
+          <span id="fpsPill" class="pill pill-am tab-nums hidden">120 FPS</span>
+          <button type="button" onclick="forceSave()" class="pill pill-em tab-nums" title="Tap to force save">
+            <span class="dot-live"></span><span id="saveTxt">Saved</span>
+          </button>
+          <button type="button" onclick="toggleTheme()" id="themeBtn" class="btn-icon" title="Light/Dark Mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainView" class="app-wrap stack"></main>
+
+    <!-- FLOATING rAF REST TIMER -->
+    <div id="restBar" class="rest-bar hidden">
+      <div class="row">
+        <div style="position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;">
+          <svg width="42" height="42" viewBox="0 0 44 44" style="transform:rotate(-90deg);">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4" />
+            <circle id="restRing" cx="22" cy="22" r="18" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <span id="restClock" class="xxs xbold tab-nums" style="position:absolute;">60s</span>
+        </div>
+        <div>
+          <div class="xxs xbold" style="color:#6EE7B7;">REST TIMER</div>
+          <div class="row" style="gap:4px;margin-top:2px;">
+            <button type="button" onclick="startRest(60)" class="xxs bold" style="background:rgba(255,255,255,0.16);padding:2px 6px;border-radius:6px;">60s</button>
+            <button type="button" onclick="startRest(90)" class="xxs bold" style="background:rgba(255,255,255,0.16);padding:2px 6px;border-radius:6px;">90s</button>
+            <button type="button" onclick="startRest(120)" class="xxs bold" style="background:rgba(255,255,255,0.16);padding:2px 6px;border-radius:6px;">120s</button>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="gap:4px;">
+        <button type="button" onclick="adjRest(-15)" class="xxs xbold" style="background:rgba(255,255,255,0.16);padding:6px 8px;border-radius:8px;">-15s</button>
+        <button type="button" onclick="adjRest(15)" class="xxs xbold" style="background:rgba(255,255,255,0.16);padding:6px 8px;border-radius:8px;">+15s</button>
+        <button type="button" onclick="stopRest()" class="xxs xbold" style="background:#10B981;padding:6px 10px;border-radius:8px;">Skip</button>
+      </div>
+    </div>
+
+    <!-- FIXED BOTTOM NAV (4 TABS + CENTER RAISED '+' FAB) -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button type="button" onclick="setTab('home')" data-tab="home" class="nav-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" onclick="setTab('diet')" data-tab="diet" class="nav-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Diet</span>
+        </button>
+        <div class="fab-wrap">
+          <button type="button" id="fabBtn" onclick="openQuickLog()" class="fab" aria-label="Quick Log" title="Quick Log">+</button>
+        </div>
+        <button type="button" onclick="setTab('workout')" data-tab="workout" class="nav-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 10.5v3M22 10.5v3M9 6.5v11M15 6.5v11"/></svg>
+          <span>Workout</span>
+        </button>
+        <button type="button" onclick="setTab('labs')" data-tab="labs" class="nav-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.8 18.6A2 2 0 0 0 6.5 21.5h11a2 2 0 0 0 1.7-2.9L14 9.31V2M8.5 2h7"/></svg>
+          <span>Labs</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- GPU-ANIMATED BOTTOM SHEET -->
+  <div id="sheetOverlay" class="sheet-overlay" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet-box">
+      <div class="sheet-handle"></div>
+      <div id="sheetBody" class="stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    /***************************************************************************
+     * 1. CRASH-PROOF SAFE-BOOT ENGINE & MULTI-LAYER STORAGE WITH MEM_STORE
+     ***************************************************************************/
+    const LS_KEY = 'HealthifyVegOS_v8_SafeBoot';
+    const CK_KEY = 'hfveg_v8_tok';
+    const IDB_NAME = 'HealthifyVegOS_v8_DB';
+    const IDB_STATE_STORE = 'state_kv';
+    const IDB_PHOTO_STORE = 'photos_kv';
+
+    // In-memory fallback when Android file:// or content:// blocks browser storage
+    const MEM_STORE = { state: null, photos: {} };
+    let storeHealth = { ls: false, idb: false, ck: false, mem: true, last: '' };
+    let saveTimer = null;
+
+    window.onerror = function (msg) {
+      try {
+        const b = document.getElementById('errBanner');
+        const t = document.getElementById('errText');
+        if (t) t.textContent = 'Recovered safely: ' + String(msg || 'Unexpected error').slice(0, 70);
+        if (b) b.classList.remove('hidden');
+      } catch {}
+      return true;
+    };
+
+    function safeLSGet(k) {
+      try {
+        const v = window.localStorage ? localStorage.getItem(k) : null;
+        if (window.localStorage) storeHealth.ls = true;
+        return v;
+      } catch {
+        storeHealth.ls = false;
+        return MEM_STORE.state ? JSON.stringify(MEM_STORE.state) : null;
+      }
+    }
+    function safeLSSet(k, v) {
+      try {
+        if (window.localStorage) {
+          localStorage.setItem(k, v);
+          storeHealth.ls = true;
+        }
+      } catch {
+        storeHealth.ls = false;
+      }
+    }
+
+    function openIDB() {
+      return new Promise((res, rej) => {
+        try {
+          if (!window.indexedDB) return rej();
+          const r = indexedDB.open(IDB_NAME, 1);
+          r.onupgradeneeded = () => {
+            const db = r.result;
+            if (!db.objectStoreNames.contains(IDB_STATE_STORE)) db.createObjectStore(IDB_STATE_STORE);
+            if (!db.objectStoreNames.contains(IDB_PHOTO_STORE)) db.createObjectStore(IDB_PHOTO_STORE);
+          };
+          r.onsuccess = () => { storeHealth.idb = true; res(r.result); };
+          r.onerror = () => { storeHealth.idb = false; rej(); };
+        } catch {
+          storeHealth.idb = false;
+          rej();
+        }
+      });
+    }
+    function idbPut(store, k, v) {
+      return openIDB().then(db => new Promise(res => {
+        try {
+          const tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).put(v, k);
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
+        } catch { res(false); }
+      })).catch(() => false);
+    }
+    function idbGet(store, k) {
+      return openIDB().then(db => new Promise(res => {
+        try {
+          const r = db.transaction(store, 'readonly').objectStore(store).get(k);
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => res(null);
+        } catch { res(null); }
+      })).catch(() => null);
+    }
+    function idbDel(store, k) {
+      return openIDB().then(db => new Promise(res => {
+        try {
+          const tx = db.transaction(store, 'readwrite');
+          tx.objectStore(store).delete(k);
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
+        } catch { res(false); }
+      })).catch(() => false);
+    }
+
+    function setCookie(name, ok) {
+      try {
+        document.cookie = `${CK_KEY}=${encodeURIComponent(JSON.stringify({ n: String(name || 'Athlete').slice(0, 24), l: ok ? 1 : 0 }))}; max-age=31536000; path=/; SameSite=Lax`;
+        storeHealth.ck = true;
+      } catch { storeHealth.ck = false; }
+    }
+    function getCookie() {
+      try {
+        const m = document.cookie.split('; ').find(r => r.startsWith(CK_KEY + '='));
+        if (!m) return null;
+        storeHealth.ck = true;
+        return JSON.parse(decodeURIComponent(m.split('=')[1]));
+      } catch { storeHealth.ck = false; return null; }
+    }
+    function clearCookie() {
+      try { document.cookie = `${CK_KEY}=; max-age=0; path=/; SameSite=Lax`; } catch {}
+    }
+
+    /***************************************************************************
+     * 2. DATABASES: 55 INDIAN/GUJARATI VEG FOODS, 20 RECIPES, 66 PANTRY ITEMS,
+     *    ALL 9 MEN'S WORKOUT SPLITS
+     ***************************************************************************/
+    const MEAL_SLOTS = [
+      { id: 'breakfast', name: 'Breakfast', icon: '🌅', pct: 0.25 },
+      { id: 'mid_morning', name: 'Mid-Morning', icon: '🍎', pct: 0.10 },
+      { id: 'lunch', name: 'Lunch', icon: '🍛', pct: 0.30 },
+      { id: 'evening', name: 'Evening Snack', icon: '☕', pct: 0.12 },
+      { id: 'dinner', name: 'Dinner', icon: '🌙', pct: 0.23 }
+    ];
+
+    const FOOD_DB = [
+      ['f1','Whole Wheat Roti (1 med)',100,3,18,2,2.5],['f2','Bajra Rotlo (1 med)',145,4.5,27,2,4.2],
+      ['f3','Jowar Rotlo (1 med)',140,4,28,1.5,3.8],['f4','Cooked White Rice (100g)',115,2.5,25,0.3,0.4],
+      ['f5','Cooked Brown Rice (100g)',112,2.6,23,0.9,1.8],['f6','Rolled Oats (50g dry)',185,6.5,31,3.2,5],
+      ['f7','Vegetable Poha (1 bowl)',210,4.5,36,5,3],['f8','Veg Oats Upma (1 bowl)',220,7,34,5,5.5],
+      ['f9','Whole Wheat Bread (2 sl)',145,5.5,26,2,3.5],['f10','Cooked Quinoa/Millet (120g)',145,5,26,2,3.2],
+      ['f11','Moong Dal Chilla (1 med)',135,7.5,19,3,3.5],['f12','Besan Veg Chilla (1 med)',145,6.5,18,4.5,3.5],
+      ['f13','Khaman Dhokla (2 pcs)',155,6,24,3.5,2.5],['f14','Methi Thepla (1 med)',120,3.5,18,3.8,2.8],
+      ['f15','Steamed Dudhi Muthia (4 pcs)',165,5.5,26,4,4],['f16','Gujarati Handvo (1 slice)',175,6,25,5.5,3.5],
+      ['f17','Dudhi-Moong Khichdi (200g)',215,8.5,36,3.5,4.5],['f18','Ringan Olo / Bharta (150g)',115,2.5,14,5,4.5],
+      ['f19','Low-Fat Paneer (100g)',160,18,4,8,0],['f20','Regular Paneer (100g)',265,18,3,20,0],
+      ['f21','Firm Tofu (100g)',95,10,2,5,1],['f22','Soya Chunks (50g dry)',172,26,16,0.3,6.5],
+      ['f23','Whey Protein (1 scoop)',120,24,2,1,0],['f24','Amul High-Pro Chaas (200ml)',105,15,7,1.5,0],
+      ['f25','Chana Sattu Cooler (40g)',155,9,25,2,5],['f26','Greek Yogurt / Hung Curd (100g)',65,10,3.5,0.5,0],
+      ['f27','Low-Fat Dahi (150g)',90,5.5,7,4,0],['f28','Skim Milk (250ml)',90,8.5,12,0.5,0],
+      ['f29','Yellow Moong Dal (150g)',135,9,22,1,4.5],['f30','Gujarati Toor Dal (150g)',140,7.5,23,2,4],
+      ['f31','Rajma Curry (150g)',185,9.5,29,3,7],['f32','Chole / Chickpeas (150g)',195,10,30,3.5,7.5],
+      ['f33','Sprouted Moong (100g)',105,7.5,18,0.5,4.5],['f34','Roasted Chana (30g)',110,6,18,1.5,4],
+      ['f35','Mixed Veg Sabzi (150g)',110,3,14,4.5,4.5],['f36','Palak Paneer Low-Fat (200g)',230,18,10,12,4],
+      ['f37','Kachumber Salad (150g)',40,1.5,8,0.3,3.5],['f38','Boiled Sweet Potato (100g)',88,2,20,0.1,2.5],
+      ['f39','Sautéed Broccoli & Peppers',75,4,10,2,4],['f40','Banana (1 med)',105,1.3,27,0.3,3.1],
+      ['f41','Apple (1 med)',95,0.5,25,0.3,4.4],['f42','Guava (1 med)',68,2.5,14,1,5.4],
+      ['f43','Papaya Bowl (150g)',65,0.8,16,0.3,2.5],['f44','Pomegranate Seeds (85g)',72,1.5,16,1,3.5],
+      ['f45','Almonds (10 pcs)',72,2.5,2.5,6,1.5],['f46','Roasted Peanuts (15g)',88,3.8,2.5,7.5,1.3],
+      ['f47','Walnuts (3 halves)',78,1.8,1.6,7.8,0.8],['f48','Chia Seeds (1 tbsp)',58,2,5,3.7,4.1],
+      ['f49','Ground Flax Seeds (1 tbsp)',55,2,3,4.2,2.8],['f50','Pumpkin Seeds (15g)',85,4.5,2,7,1],
+      ['f51','Desi Ghee / Olive Oil (1 tsp)',45,0,0,5,0],['f52','Roasted Makhana (25g)',90,2.5,19,0.2,2],
+      ['f53','Black Coffee / Green Tea',5,0,0,0,0],['f54','Peanut Butter (1 tbsp)',95,4,3,8,1],
+      ['f55','Idli (2 med) + Sambar',195,6.5,36,2,3.5]
+    ].map(x => ({ id: x[0], name: x[1], kcal: x[2], pro: x[3], c: x[4], f: x[5], fib: x[6] }));
+
+    const VEG_PLANS = {
+      v2000: { name: '2000 kcal Veg (Module 2)', kcal: 2000, pro: 142, entries: [
+        ['breakfast','Oats (70g) Skim Milk + Banana + 10 Almonds + 1 Scoop Whey',540,36,72,11,10],
+        ['mid_morning','Post-WO: 1 Scoop Whey + 1 Banana',225,25,29,1,3],
+        ['lunch','2 Rotis + Low-Fat Paneer Curry (200g) + Salad',560,42,44,20,8],
+        ['evening','Apple + Papaya + Roasted Chana (40g)',260,9,46,3,9],
+        ['dinner','Rice (1.5c) + Sabzi + Low-Fat Paneer (150g) + Curd (200g)',415,30,48,10,5]
+      ]},
+      v1800: { name: '1800 kcal Veg (Module 2)', kcal: 1800, pro: 128, entries: [
+        ['breakfast','Oats (60g) Skim Milk + Banana + 1 Scoop Whey',450,34,64,5,8],
+        ['mid_morning','1 Scoop Whey (Water)',120,24,2,1,0],
+        ['lunch','2 Rotis + Low-Fat Paneer Curry (150g) + Salad',490,33,42,16,7],
+        ['evening','1 Apple + Roasted Chana (30g)',195,7,36,2,7],
+        ['dinner','Rice (1c) + Sabzi + Low-Fat Paneer (120g) + Curd (150g)',545,30,60,14,6]
+      ]},
+      v1600: { name: '1600 kcal Veg (Module 2)', kcal: 1600, pro: 118, entries: [
+        ['breakfast','Oats (50g) Skim Milk + Apple + 1 Scoop Whey',390,33,54,4,8],
+        ['mid_morning','1 Scoop Whey (Water)',120,24,2,1,0],
+        ['lunch','2 Rotis + Low-Fat Paneer Curry (125g) + Salad',450,29,40,14,7],
+        ['evening','Roasted Chana (25g) + Black Coffee',100,6,14,1,4],
+        ['dinner','Rice (1c) + Sabzi + Low-Fat Paneer (100g) + Curd (100g)',540,26,62,13,6]
+      ]},
+      v1400: { name: '1400 kcal Veg (Module 2)', kcal: 1400, pro: 106, entries: [
+        ['breakfast','Oats (40g) Skim Milk + Apple + 1 Scoop Whey',340,31,46,3,7],
+        ['mid_morning','1 Scoop Whey (Water)',120,24,2,1,0],
+        ['lunch','2 Rotis + Low-Fat Paneer Curry (100g) + Salad',410,24,38,12,6],
+        ['evening','Roasted Chana (20g) + Black Coffee',80,4,12,1,3],
+        ['dinner','Rice (3/4c) + Sabzi + Low-Fat Paneer (75g) + Curd (100g)',450,23,52,10,5]
+      ]},
+      guj1560: { name: 'Gujarati High-Pro (1560 kcal)', kcal: 1560, pro: 112, entries: [
+        ['breakfast','2 Moong Dal Chilla + 60g Low-Fat Paneer + Jeera Water',360,24,40,8,7],
+        ['mid_morning','Amul High-Pro Chaas + 1 Guava',155,16,18,1,5],
+        ['lunch','1 Bajra Rotlo + Ringan Olo + Dal + 100g Paneer Bhurji + Salad',495,29,52,14,9],
+        ['evening','1 Scoop Whey + 25g Roasted Chana',215,29,16,2,4],
+        ['dinner','Dudhi-Moong Dal Khichdi + 150g Dahi',335,14,48,6,6]
+      ]}
+    };
+
+    const RECIPES = [
+      ['r1','Paneer Bhurji Toast','Breakfast',370,22,38,12,6,'20m','80g low-fat paneer, 2 wheat toast, onion, tomato, capsicum, spinach, 1 tsp oil, spices.','Sauté veggies in 1 tsp oil 3m -> fold in crumbled paneer & spices 2m -> serve over crisp toast with lemon.'],
+      ['r2','Moong Chilla + Paneer','Breakfast',390,24,42,11,7,'25m','60g soaked moong dal, 60g low-fat paneer, onion, tomato, capsicum, spices.','Blend soaked dal -> sauté paneer filling -> spread batter thin, cook 2m, stuff paneer & fold.'],
+      ['r3','Veg Oats Upma','Breakfast',330,11,50,8,8,'20m','50g oats, carrot, peas, capsicum, onion, tomato, mustard/cumin, curry leaves.','Dry-toast oats 3m -> temper spices -> sauté veggies -> add water & oats, simmer 3m.'],
+      ['r4','Besan Veg Chilla','Breakfast',350,15,44,10,8,'20m','60g besan, onion, tomato, capsicum, grated carrot, coriander, spices, 1 tsp oil.','Whisk besan + water + spices -> fold veggies -> cook thin pancakes 2-3m per side.'],
+      ['r5','Yogurt Fruit & Nut Bowl','Breakfast',340,20,42,9,7,'10m','200g Greek yogurt, apple, banana, papaya, 15g oats, 10g almonds, chia, cinnamon.','Whisk yogurt + cinnamon -> toast oats & almonds 2m -> fold fruits & top with crunch.'],
+      ['r6','Paneer Tikka Rice Bowl','Lunch/Dinner',470,25,54,14,6,'30m','100g low-fat paneer, 120g rice, 60g yogurt, onion, capsicum, cucumber, tikka spices.','Marinate paneer 10m -> pan-sear with veggies -> serve over rice with crisp cucumber & lemon.'],
+      ['r7','Rajma Brown Rice Bowl','Lunch/Dinner',450,16,68,9,11,'30m','120g cooked rajma, 120g brown rice, onion, tomato, capsicum, carrot, ginger-garlic.','Sauté onion-tomato masala -> simmer rajma 6m -> serve hot over brown rice.'],
+      ['r8','Dal Paneer Roti Plate','Lunch/Dinner',460,26,52,13,8,'35m','35g moong dal, 80g low-fat paneer, 2 small rotis, onion, tomato, spinach, 1 tsp oil.','Cook spiced moong dal -> pan-sear paneer & fold in with spinach -> serve with 2 rotis.'],
+      ['r9','Veg Paneer Pulao','Lunch/Dinner',440,22,54,13,6,'30m','100g paneer, 120g cooked rice, carrot, peas, capsicum, whole spices, 1 tsp oil.','Temper whole spices -> sauté veggies & sear paneer -> toss with rice & lemon.'],
+      ['r10','Palak Paneer + Roti','Lunch/Dinner',430,24,44,14,7,'30m','100g low-fat paneer, 120g spinach, 2 rotis, onion, tomato, 2 tbsp yogurt.','Blanch & blend spinach -> cook tomato masala + yogurt -> simmer paneer 4m.'],
+      ['r11','Mixed Dal Veg Khichdi','Lunch/Dinner',410,15,64,8,9,'35m','30g moong dal, 20g masoor dal, 35g rice, carrot, peas, spinach, tomato, 1 tsp oil.','Sauté cumin & veggies -> pressure cook dal + rice -> stir in spinach & lemon.'],
+      ['r12','Paneer Tikka Chaat','Snacks',320,19,24,14,5,'20m','80g low-fat paneer, cucumber, tomato, onion, 40g yogurt, chaat masala, lemon.','Pan-grill marinated paneer -> toss with crisp veggies, chaat masala & lemon.'],
+      ['r13','Roasted Chana Yogurt Chaat','Snacks',290,18,36,6,7,'10m','40g roasted chana, 100g Greek yogurt, cucumber, tomato, onion, pomegranate.','Whisk yogurt + veggies + spices -> fold in roasted chana right before eating.'],
+      ['r14','Moong Sprouts Chaat','Snacks',270,15,40,5,8,'15m','100g moong sprouts, cucumber, tomato, onion, carrot, pomegranate, 1 tsp peanuts.','Steam sprouts 3m if desired -> toss with veggies, chaat masala, lemon & peanuts.'],
+      ['r15','Air-Fried Paneer Bites','Snacks',330,18,30,14,5,'25m','80g paneer, 40g mashed potato, carrot, capsicum, peas, spices, 40g yogurt dip.','Mix & shape bites -> air-fry 180°C for 10-12m -> serve with yogurt dip.'],
+      ['r16','No-Cook Paneer Wrap','Hostel/Quick',400,23,42,14,6,'10m','1 large wheat roti, 100g crumbled paneer, cucumber, tomato, onion, 50g yogurt.','Mix paneer, veggies, yogurt & chaat masala -> spread on roti & roll tightly.'],
+      ['r17','Chana Paneer Salad Bowl','Hostel/Quick',420,22,48,13,10,'20m','100g boiled chickpeas, 70g paneer, cucumber, tomato, onion, carrot, yogurt.','Combine chickpeas, paneer & crisp veggies -> toss with yogurt, cumin & lemon.'],
+      ['r18','Besan Paneer Cheela','Hostel/Quick',410,25,40,14,7,'25m','60g besan, 70g low-fat paneer, onion, tomato, capsicum, spices, 1 tsp oil.','Cook spiced besan batter on induction pan -> stuff paneer -> fold & crisp.'],
+      ['r19','Rajma Millet Bowl','Hostel/Quick',440,17,64,10,11,'30m','120g cooked rajma, 120g cooked millet, onion, tomato, capsicum, carrot, yogurt.','Simmer rajma in spiced veggie masala -> serve over fluffy millet with yogurt.'],
+      ['r20','Paneer Tofu Veggie Bowl','Hostel/Quick',430,25,28,22,7,'30m','60g paneer, 80g firm tofu, broccoli, capsicum, zucchini, carrot, 60g yogurt.','Marinate paneer & tofu 10m -> pan-sear & stir-fry crisp veggies.']
+    ].map(x => ({ id: x[0], name: x[1], cat: x[2], kcal: x[3], pro: x[4], c: x[5], f: x[6], fib: x[7], time: x[8], ing: x[9], steps: x[10] }));
+
+    const PANTRY_CATS = ['All','High-Protein','Pulses & Dals','Grains & Flours','Dairy & Probiotics','Veggies & Greens','Fruits','Super Seeds & Nuts','Fats & Spices','Backup & Gut'];
+    const DEFAULT_PANTRY = [
+      ['p1','Low-Fat Paneer','High-Protein','500g',220,'in'],['p2','Firm Tofu','High-Protein','400g',110,'in'],
+      ['p3','Soya Chunks (Nutrela)','High-Protein','500g',95,'in'],['p4','Whey Protein (Veg)','High-Protein','1 kg',2200,'in'],
+      ['p5','Amul High-Protein Chaas','High-Protein','6 pack',150,'low'],['p6','Roasted Chana Sattu','High-Protein','500g',90,'in'],
+      ['p7','Greek Yogurt / Hung Curd','High-Protein','400g',130,'low'],['p8','Soya Granules','High-Protein','200g',55,'in'],
+      ['p9','Yellow Moong Dal','Pulses & Dals','1 kg',135,'in'],['p10','Whole Green Moong (Sprouts)','Pulses & Dals','1 kg',140,'in'],
+      ['p11','Toor Dal (Gujarati)','Pulses & Dals','1 kg',165,'in'],['p12','Masoor Dal (Red)','Pulses & Dals','1 kg',120,'in'],
+      ['p13','Chana Dal','Pulses & Dals','1 kg',110,'in'],['p14','Rajma (Kidney Beans)','Pulses & Dals','1 kg',160,'low'],
+      ['p15','Kabuli Chana (Chickpeas)','Pulses & Dals','1 kg',155,'in'],['p16','Kala Chana (Black)','Pulses & Dals','1 kg',115,'in'],
+      ['p17','Urad Dal (Idli/Dosa)','Pulses & Dals','1 kg',150,'in'],
+      ['p18','Whole Wheat Atta','Grains & Flours','5 kg',240,'in'],['p19','Bajra Flour (Rotlo)','Grains & Flours','1 kg',65,'in'],
+      ['p20','Jowar Flour','Grains & Flours','1 kg',75,'low'],['p21','Besan (Gram Flour)','Grains & Flours','1 kg',110,'in'],
+      ['p22','Rolled Oats','Grains & Flours','1 kg',185,'in'],['p23','Thick Poha','Grains & Flours','1 kg',70,'in'],
+      ['p24','Brown Rice / Basmati','Grains & Flours','1 kg',130,'in'],['p25','Quinoa / Foxtail Millet','Grains & Flours','500g',145,'low'],
+      ['p26','Whole Wheat Bread','Grains & Flours','1 loaf',55,'out'],
+      ['p27','Skim / Toned Milk','Dairy & Probiotics','1 L',64,'in'],['p28','Low-Fat Dahi (Curd)','Dairy & Probiotics','500g',50,'in'],
+      ['p29','Fresh Chaas (Buttermilk)','Dairy & Probiotics','1 L',40,'in'],['p30','Idli / Dosa Fermented Batter','Dairy & Probiotics','1 kg',85,'low'],
+      ['p31','Kefir / Probiotic Drink','Dairy & Probiotics','200ml',70,'out'],['p32','Low-Fat Cheese Slices','Dairy & Probiotics','200g',140,'in'],
+      ['p33','Fresh Spinach (Palak)','Veggies & Greens','500g',40,'in'],['p34','Methi Leaves (Fenugreek)','Veggies & Greens','250g',30,'in'],
+      ['p35','Dudhi (Bottle Gourd)','Veggies & Greens','1 pc',45,'in'],['p36','Broccoli Florets','Veggies & Greens','1 pc',70,'low'],
+      ['p37','Cucumber (Kachumber)','Veggies & Greens','500g',35,'in'],['p38','Tomatoes','Veggies & Greens','1 kg',50,'in'],
+      ['p39','Onions','Veggies & Greens','1 kg',45,'in'],['p40','Capsicum (Bell Peppers)','Veggies & Greens','500g',55,'in'],
+      ['p41','Carrots & Green Peas','Veggies & Greens','500g',50,'in'],['p42','Sweet Potato / Ringan','Veggies & Greens','500g',45,'in'],
+      ['p43','Apples','Fruits','1 kg',160,'in'],['p44','Bananas','Fruits','1 doz',65,'in'],
+      ['p45','Papaya (Gut Friendly)','Fruits','1 pc',60,'low'],['p46','Guava (High Fibre)','Fruits','500g',50,'in'],
+      ['p47','Pomegranate (Anar)','Fruits','500g',110,'low'],['p48','Lemons (Nimbu)','Fruits','250g',35,'in'],
+      ['p49','Chia Seeds','Super Seeds & Nuts','250g',140,'in'],['p50','Flax Seeds (Alsi)','Super Seeds & Nuts','250g',75,'in'],
+      ['p51','Pumpkin Seeds (Magnesium)','Super Seeds & Nuts','250g',180,'low'],['p52','Sesame Seeds (Til)','Super Seeds & Nuts','200g',70,'in'],
+      ['p53','Almonds (Badam)','Super Seeds & Nuts','250g',220,'in'],['p54','Walnuts (Akhrot)','Super Seeds & Nuts','250g',290,'low'],
+      ['p55','Roasted Peanuts / PB','Super Seeds & Nuts','500g',150,'in'],
+      ['p56','Desi Cow Ghee','Fats & Spices','500ml',380,'in'],['p57','Extra Virgin Olive Oil','Fats & Spices','500ml',450,'in'],
+      ['p58','Turmeric, Cumin & Coriander','Fats & Spices','Combo',120,'in'],['p59','Ginger & Garlic','Fats & Spices','250g',60,'in'],
+      ['p60','Chaat & Garam Masala','Fats & Spices','200g',95,'in'],
+      ['p61','Roasted Chana (500g Jar)','Backup & Gut','500g',85,'in'],['p62','Roasted Makhana (Fox Nuts)','Backup & Gut','250g',220,'in'],
+      ['p63','Fennel Seeds (Saunf - Bloating)','Backup & Gut','200g',65,'in'],['p64','Chamomile / Green Tea','Backup & Gut','25 bags',160,'in'],
+      ['p65','Black Coffee (Pre-WO)','Backup & Gut','100g',190,'in'],['p66','Electrolytes / Rock Salt','Backup & Gut','200g',60,'in']
+    ].map(x => ({ id: x[0], name: x[1], cat: x[2], unit: x[3], price: x[4], status: x[5], custom: false }));
+
+    const ex = (id, n, m, s, r, rst, rir, cue) => ({ id, n, m, s, r, rst, rir, cue });
+    const SPLITS = {
+      ppl6: { name: '6-Day PPL × 2 (Int)', days: [
+        { sh:'MON', t:'Push (A)', exs:[ex('p6_1','Barbell Bench Press','Chest',4,'6-8',120,'1-2 RIR','Retract scapula, drive feet, control eccentric.'),ex('p6_2','Incline Bench Press','Upper Chest',4,'8',90,'1-2 RIR','30° incline, 2s lower.'),ex('p6_3','Seated Shoulder Press','Shoulders',3,'8-10',90,'1-2 RIR','Brace core, press vertical.'),ex('p6_4','Lateral Raises','Side Delts',3,'15',60,'1-2 RIR','Lead with elbows.'),ex('p6_5','Triceps Pushdown','Triceps',3,'12',60,'1-2 RIR','Elbows pinned, full lockout.')]},
+        { sh:'TUE', t:'Pull (A)', exs:[ex('p6_6','Barbell Deadlift','Back',3,'5',150,'2 RIR','Flat back, push floor away.'),ex('p6_7','Lat Pulldown','Lats',3,'8-10',90,'1-2 RIR','Drive elbows to hips.'),ex('p6_8','Seated Cable Row','Mid-Back',3,'10',90,'1-2 RIR','Squeeze shoulder blades.'),ex('p6_9','Face Pulls','Rear Delts',3,'15',60,'1-2 RIR','Pull to forehead, rotate out.'),ex('p6_10','Dumbbell Curls','Biceps',3,'12',60,'1-2 RIR','Zero swing, control lower.')]},
+        { sh:'WED', t:'Legs (A)', exs:[ex('p6_11','Back Squat','Quads',4,'6-8',120,'1-2 RIR','Brace core, hit parallel.'),ex('p6_12','Romanian Deadlift','Hamstrings',4,'8',90,'1-2 RIR','Hinge hips back, soft knees.'),ex('p6_13','Leg Press','Quads',3,'10',90,'1-2 RIR','Control depth, no knee lock.'),ex('p6_14','Leg Curl','Hamstrings',3,'12',60,'1-2 RIR','Hips pressed down.'),ex('p6_15','Calf Raises','Calves',4,'15',45,'1-2 RIR','Full stretch & pause.')]},
+        { sh:'THU', t:'Push (B)', exs:[ex('p6_16','Barbell Bench Press','Chest',4,'6-8',120,'1-2 RIR','Beat Mon reps cleanly.'),ex('p6_17','Incline DB Press','Upper Chest',4,'8',90,'1-2 RIR','Deep stretch.'),ex('p6_18','Seated Shoulder Press','Shoulders',3,'8-10',90,'1-2 RIR','Smooth vertical press.'),ex('p6_19','Lateral Raises','Side Delts',3,'15',60,'1-2 RIR','No shrugging.'),ex('p6_20','Triceps Pushdown','Triceps',3,'12',60,'1-2 RIR','Full squeeze.')]},
+        { sh:'FRI', t:'Pull (B)', exs:[ex('p6_21','Barbell Deadlift','Back',3,'5',150,'2 RIR','Reset each rep.'),ex('p6_22','Lat Pulldown','Lats',3,'8-10',90,'1-2 RIR','Full stretch at top.'),ex('p6_23','Seated Cable Row','Mid-Back',3,'10',90,'1-2 RIR','Torso upright.'),ex('p6_24','Face Pulls','Rear Delts',3,'15',60,'1-2 RIR','1s peak hold.'),ex('p6_25','Dumbbell Curls','Biceps',3,'12',60,'1-2 RIR','Supinate at top.')]},
+        { sh:'SAT', t:'Legs (B)', exs:[ex('p6_26','Back Squat','Quads',4,'6-8',120,'1-2 RIR','Stay braced.'),ex('p6_27','Romanian Deadlift','Hamstrings',4,'8',90,'1-2 RIR','Bar close to shins.'),ex('p6_28','Leg Press','Quads',3,'10',90,'1-2 RIR','Smooth cadence.'),ex('p6_29','Leg Curl','Hamstrings',3,'12',60,'1-2 RIR','Slow negative.'),ex('p6_30','Calf Raises','Calves',4,'15',45,'1-2 RIR','Full ROM.')]},
+        { sh:'SUN', t:'Active Recovery', exs:[ex('r6_1','10-Min Mobility Flow','Core',1,'10m',30,'Easy','Hips & thoracic.'),ex('r6_2','Brisk Walk (NEAT)','Cardio',1,'8.5k steps',30,'Zone 2','Light recovery.')]}
+      ]},
+      pplul5: { name: '5-Day PPL + Upper/Lower', days: [
+        { sh:'MON', t:'Push', exs:[ex('p5_1','Barbell Bench Press','Chest',4,'6-8',120,'1-2 RIR','Controlled.'),ex('p5_2','Incline DB Press','Chest',3,'8-10',90,'1-2 RIR','45° elbows.'),ex('p5_3','Seated Shoulder Press','Shoulders',3,'8-10',90,'1-2 RIR','Brace.'),ex('p5_4','Lateral Raises','Shoulders',3,'15',60,'1-2 RIR','Smooth.'),ex('p5_5','Triceps Pushdown','Triceps',3,'12',60,'1-2 RIR','Lockout.')]},
+        { sh:'TUE', t:'Pull', exs:[ex('p5_6','Barbell Deadlift','Back',3,'5',150,'2 RIR','Flat back.'),ex('p5_7','Lat Pulldown','Lats',3,'8-10',90,'1-2 RIR','To chest.'),ex('p5_8','Seated Cable Row','Back',3,'10',90,'1-2 RIR','Squeeze.'),ex('p5_9','Face Pulls','Rear Delts',3,'15',60,'1-2 RIR','Rotate out.'),ex('p5_10','Dumbbell Curls','Biceps',3,'12',60,'1-2 RIR','Strict.')]},
+        { sh:'WED', t:'Legs', exs:[ex('p5_11','Back Squat','Quads',4,'6-8',120,'1-2 RIR','Depth.'),ex('p5_12','Leg Press','Quads',3,'10',90,'1-2 RIR','Control.'),ex('p5_13','Leg Curl','Hamstrings',3,'12',60,'1-2 RIR','Squeeze.'),ex('p5_14','Standing Calf Raises','Calves',4,'15',45,'1-2 RIR','Pause.')]},
+        { sh:'THU', t:'Upper (Back)', exs:[ex('p5_15','Incline Bench Press','Chest',3,'8',90,'1-2 RIR','Upper chest.'),ex('p5_16','One-Arm DB Row','Back',3,'10',75,'1-2 RIR','To hip.'),ex('p5_17','Lat Pulldown','Lats',3,'10',75,'1-2 RIR','Stretch.'),ex('p5_18','Lateral Raises','Shoulders',3,'15',60,'1-2 RIR','Smooth.'),ex('p5_19','Arms Superset','Arms',2,'12',60,'1-2 RIR','Curl+Pushdown.')]},
+        { sh:'FRI', t:'Lower (Hams)', exs:[ex('p5_20','Romanian Deadlift','Hamstrings',4,'8',120,'1-2 RIR','Hinge.'),ex('p5_21','Walking Lunges','Legs',3,'10/leg',90,'1-2 RIR','Steady.'),ex('p5_22','Leg Extension','Quads',3,'12',60,'1-2 RIR','Pause.'),ex('p5_23','Seated Calf Raises','Calves',4,'15',45,'1-2 RIR','ROM.')]},
+        { sh:'SAT', t:'Rest / Walk', exs:[ex('r5_1','Brisk Walk','Cardio',1,'8.5k steps',30,'Easy','NEAT.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('r5_2','Mobility','Core',1,'10m',30,'Easy','Stretch.')]}
+      ]},
+      adv5: { name: '5-Day Advanced Hypertrophy', days: [
+        { sh:'MON', t:'Push Heavy', exs:[ex('a5_1','Barbell Bench Press','Chest',5,'5',150,'1 RIR','Heavy.'),ex('a5_2','Incline DB Press','Chest',4,'8',90,'1 RIR','Deep.'),ex('a5_3','Seated Shoulder Press','Shoulders',4,'8',90,'1 RIR','Strict.'),ex('a5_4','Lateral Raises','Shoulders',4,'15',60,'1 RIR','Tension.'),ex('a5_5','Overhead Tri Ext','Triceps',3,'12',60,'1 RIR','Stretch.')]},
+        { sh:'TUE', t:'Pull Heavy', exs:[ex('a5_6','Deadlift','Back',4,'4',180,'1-2 RIR','Explosive.'),ex('a5_7','Weighted Pull-ups','Lats',4,'8',120,'1 RIR','Full ROM.'),ex('a5_8','Barbell Row','Back',4,'8',90,'1 RIR','Strict.'),ex('a5_9','Face Pulls','Rear Delts',4,'15',60,'1 RIR','Squeeze.'),ex('a5_10','Barbell Curls','Biceps',3,'10',60,'1 RIR','No swing.')]},
+        { sh:'WED', t:'Legs Quads', exs:[ex('a5_11','Back Squat','Quads',5,'5',150,'1 RIR','Heavy.'),ex('a5_12','Leg Press','Quads',4,'10',90,'1 RIR','Volume.'),ex('a5_13','Lying Leg Curl','Hamstrings',4,'12',60,'1 RIR','Control.'),ex('a5_14','Standing Calf Raises','Calves',5,'15',45,'1 RIR','Pause.')]},
+        { sh:'THU', t:'Upper Acc', exs:[ex('a5_15','Incline Barbell Press','Chest',4,'6',120,'1 RIR','Overload.'),ex('a5_16','Chest-Supported Row','Back',4,'10',90,'1 RIR','Strict.'),ex('a5_17','DB Shoulder Press','Shoulders',4,'8',90,'1 RIR','Control.'),ex('a5_18','Superset: Curl+Pushdown','Arms',3,'12',60,'1 RIR','Pump.')]},
+        { sh:'FRI', t:'Lower Hams', exs:[ex('a5_19','Romanian Deadlift','Hamstrings',5,'6',120,'1 RIR','Heavy hinge.'),ex('a5_20','Walking Lunges','Legs',3,'12/leg',90,'1 RIR','Strides.'),ex('a5_21','Leg Extension','Quads',3,'15',60,'1 RIR','Burn.'),ex('a5_22','Seated Calf Raises','Calves',5,'15',45,'1 RIR','ROM.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('ra_1','Walk','Cardio',1,'9k steps',30,'Easy','NEAT.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('ra_2','Mobility','Core',1,'10m',30,'Easy','Stretch.')]}
+      ]},
+      bro5: { name: '5-Day Bro Split (Beg)', days: [
+        { sh:'MON', t:'Chest', exs:[ex('b5_1','Barbell Bench Press','Chest',3,'8-10',90,'2 RIR','Form.'),ex('b5_2','Incline DB Press','Chest',3,'10',90,'2 RIR','Stretch.'),ex('b5_3','DB Chest Fly','Chest',2,'12',60,'2 RIR','Arc.'),ex('b5_4','Push-Ups','Chest',2,'AMRAP',60,'1 RIR','Finisher.')]},
+        { sh:'TUE', t:'Back', exs:[ex('b5_5','Lat Pulldown','Lats',3,'10',90,'2 RIR','Elbows down.'),ex('b5_6','Seated Cable Row','Back',3,'12',75,'2 RIR','Squeeze.'),ex('b5_7','One-Arm DB Row','Back',2,'10/arm',60,'2 RIR','Flat back.'),ex('b5_8','Straight-Arm Pulldown','Lats',2,'12',60,'2 RIR','Sweep.')]},
+        { sh:'WED', t:'Shoulders', exs:[ex('b5_9','Seated DB Press','Shoulders',3,'10',90,'2 RIR','Control.'),ex('b5_10','Lateral Raises','Shoulders',3,'15',60,'2 RIR','Smooth.'),ex('b5_11','Front Raises','Shoulders',2,'12',60,'2 RIR','Strict.'),ex('b5_12','Rear Delt Fly','Shoulders',2,'15',60,'2 RIR','Outward.')]},
+        { sh:'THU', t:'Arms', exs:[ex('b5_13','Barbell Curl','Biceps',3,'10',60,'2 RIR','Fixed elbows.'),ex('b5_14','Hammer Curl','Biceps',2,'12',60,'2 RIR','Neutral.'),ex('b5_15','Triceps Pushdown','Triceps',3,'12',60,'2 RIR','Lockout.'),ex('b5_16','Overhead DB Ext','Triceps',2,'12',60,'2 RIR','Stretch.')]},
+        { sh:'FRI', t:'Legs', exs:[ex('b5_17','Back Squat','Quads',3,'8-10',120,'2 RIR','Depth.'),ex('b5_18','Leg Press','Quads',3,'10',90,'2 RIR','Control.'),ex('b5_19','Lying Leg Curl','Hamstrings',2,'12',60,'2 RIR','Squeeze.'),ex('b5_20','Standing Calf Raises','Calves',3,'15',45,'2 RIR','ROM.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('rb_1','Walk','Cardio',1,'8k steps',30,'Easy','Recovery.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('rb_2','Stretch','Core',1,'10m',30,'Easy','Mobility.')]}
+      ]},
+      ul4int: { name: '4-Day Upper/Lower (Int)', days: [
+        { sh:'MON', t:'Upper A', exs:[ex('u4i_1','Barbell Bench Press','Chest',4,'6-8',120,'1-2 RIR','Strength.'),ex('u4i_2','Lat Pulldown','Lats',3,'8-10',90,'1-2 RIR','Stretch.'),ex('u4i_3','Chest-Supported Row','Back',3,'10',90,'1-2 RIR','Squeeze.'),ex('u4i_4','Lateral Raises','Shoulders',3,'15',60,'1-2 RIR','Delts.'),ex('u4i_5','Triceps Pushdown','Triceps',3,'12',60,'1-2 RIR','Lockout.')]},
+        { sh:'TUE', t:'Lower A', exs:[ex('u4i_6','Back Squat','Quads',4,'6-8',120,'1-2 RIR','Quads.'),ex('u4i_7','Leg Press','Quads',3,'10',90,'1-2 RIR','Control.'),ex('u4i_8','Leg Curl','Hamstrings',3,'12',60,'1-2 RIR','Squeeze.'),ex('u4i_9','Standing Calf Raises','Calves',4,'15',45,'1-2 RIR','Pause.')]},
+        { sh:'WED', t:'Rest', exs:[ex('ru4_1','Walk','Cardio',1,'8.5k steps',30,'Easy','Recovery.')]},
+        { sh:'THU', t:'Upper B', exs:[ex('u4i_10','Incline DB Press','Chest',4,'8',90,'1-2 RIR','Upper.'),ex('u4i_11','Seated Cable Row','Back',3,'10',90,'1-2 RIR','Mid-back.'),ex('u4i_12','Seated DB Press','Shoulders',3,'8',90,'1-2 RIR','Strict.'),ex('u4i_13','EZ-Bar Curl','Biceps',3,'12',60,'1-2 RIR','Control.'),ex('u4i_14','Overhead Tri Ext','Triceps',3,'12',60,'1-2 RIR','Stretch.')]},
+        { sh:'FRI', t:'Lower B', exs:[ex('u4i_15','Romanian Deadlift','Hamstrings',4,'8',120,'1-2 RIR','Hinge.'),ex('u4i_16','Walking Lunges','Legs',3,'10/leg',90,'1-2 RIR','Balance.'),ex('u4i_17','Leg Extension','Quads',3,'12',60,'1-2 RIR','Quads.'),ex('u4i_18','Seated Calf Raises','Calves',4,'15',45,'1-2 RIR','Calves.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('ru4_2','Walk','Cardio',1,'8.5k steps',30,'Easy','NEAT.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('ru4_3','Stretch','Core',1,'10m',30,'Easy','Mobility.')]}
+      ]},
+      ul4beg: { name: '4-Day Upper/Lower (Beg)', days: [
+        { sh:'MON', t:'Upper A', exs:[ex('u4b_1','Barbell Bench Press','Chest',3,'8',90,'2 RIR','Form.'),ex('u4b_2','Lat Pulldown','Lats',3,'10',90,'2 RIR','Elbows down.'),ex('u4b_3','Lateral Raises','Shoulders',2,'15',60,'2 RIR','Control.'),ex('u4b_4','Triceps Pushdown','Triceps',2,'12',60,'2 RIR','Lockout.'),ex('u4b_5','DB Curls','Biceps',2,'12',60,'2 RIR','Strict.')]},
+        { sh:'TUE', t:'Lower A', exs:[ex('u4b_6','Back Squat','Quads',3,'8',120,'2 RIR','Depth.'),ex('u4b_7','Leg Press','Quads',3,'10',90,'2 RIR','Smooth.'),ex('u4b_8','Lying Leg Curl','Hamstrings',2,'12',60,'2 RIR','Control.'),ex('u4b_9','Standing Calf Raises','Calves',3,'15',45,'2 RIR','ROM.')]},
+        { sh:'WED', t:'Rest', exs:[ex('ru4b_1','Walk','Cardio',1,'8k steps',30,'Easy','Recovery.')]},
+        { sh:'THU', t:'Upper B', exs:[ex('u4b_10','Incline DB Press','Chest',3,'10',90,'2 RIR','Upper.'),ex('u4b_11','Seated Cable Row','Back',3,'12',75,'2 RIR','Squeeze.'),ex('u4b_12','DB Shoulder Press','Shoulders',2,'10',75,'2 RIR','Strict.'),ex('u4b_13','EZ-Bar Curl','Biceps',2,'12',60,'2 RIR','Control.'),ex('u4b_14','Overhead Tri Ext','Triceps',2,'12',60,'2 RIR','Stretch.')]},
+        { sh:'FRI', t:'Lower B', exs:[ex('u4b_15','Romanian Deadlift','Hamstrings',3,'8',90,'2 RIR','Hinge.'),ex('u4b_16','Goblet Squat','Quads',3,'12',75,'2 RIR','Upright.'),ex('u4b_17','Walking Lunges','Legs',2,'10/leg',75,'2 RIR','Steady.'),ex('u4b_18','Seated Calf Raises','Calves',3,'15',45,'2 RIR','Pause.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('ru4b_2','Walk','Cardio',1,'8k steps',30,'Easy','NEAT.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('ru4b_3','Stretch','Core',1,'10m',30,'Easy','Mobility.')]}
+      ]},
+      rtg4: { name: '4-Day Return-to-Gym (60%)', days: [
+        { sh:'MON', t:'Push Re-Intro', exs:[ex('rtg_1','DB Bench Press','Chest',3,'10',90,'3 RIR','60% load, no failure.'),ex('rtg_2','Incline DB Press','Chest',2,'12',75,'3 RIR','Slow tempo.'),ex('rtg_3','Seated DB Press','Shoulders',2,'10',75,'3 RIR','3 RIR.'),ex('rtg_4','Cable Lateral Raises','Shoulders',2,'15',60,'3 RIR','Smooth.'),ex('rtg_5','Triceps Pushdown','Triceps',2,'12',60,'3 RIR','Control.')]},
+        { sh:'TUE', t:'Quad Re-Intro', exs:[ex('rtg_6','Goblet Squat','Quads',3,'10',90,'3 RIR','Depth.'),ex('rtg_7','Leg Press','Quads',3,'12',90,'3 RIR','No DOMS overload.'),ex('rtg_8','Seated Leg Curl','Hamstrings',2,'12',60,'3 RIR','Control.'),ex('rtg_9','Standing Calf Raises','Calves',3,'15',45,'3 RIR','Stretch.'),ex('rtg_10','Plank','Core',2,'35s',45,'3 RIR','Brace.')]},
+        { sh:'WED', t:'Rest', exs:[ex('rrtg_1','Walk','Cardio',1,'8k steps',30,'Easy','48h recovery.')]},
+        { sh:'THU', t:'Pull Re-Intro', exs:[ex('rtg_11','Lat Pulldown','Lats',3,'10',90,'3 RIR','Tendon safe.'),ex('rtg_12','Chest-Supported Row','Back',3,'12',75,'3 RIR','Slow.'),ex('rtg_13','Face Pulls','Rear Delts',2,'15',60,'3 RIR','Posture.'),ex('rtg_14','DB Bicep Curls','Biceps',2,'12',60,'3 RIR','Control.'),ex('rtg_15','Hammer Curls','Biceps',2,'12',60,'3 RIR','Strict.')]},
+        { sh:'FRI', t:'Hip + Posterior', exs:[ex('rtg_16','Romanian Deadlift','Hamstrings',3,'8',90,'3 RIR','Light hinge.'),ex('rtg_17','Walking Lunges','Legs',2,'10/leg',75,'3 RIR','Balance.'),ex('rtg_18','Hip Thrust','Glutes',2,'12',75,'3 RIR','Squeeze.'),ex('rtg_19','Seated Calf Raises','Calves',3,'15',45,'3 RIR','ROM.'),ex('rtg_20','Dead Bug','Core',2,'10',45,'3 RIR','Core.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('rrtg_2','Walk','Cardio',1,'8k steps',30,'Easy','Light.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('rrtg_3','Stretch','Core',1,'10m',30,'Easy','Mobility.')]}
+      ]},
+      luf3: { name: '3-Day Lower / Upper / Full', days: [
+        { sh:'MON', t:'Lower Body', exs:[ex('l3_1','Back Squat','Quads',4,'6-8',120,'1-2 RIR','Main.'),ex('l3_2','Romanian Deadlift','Hamstrings',3,'8-10',90,'1-2 RIR','Hinge.'),ex('l3_3','Leg Press','Quads',3,'10',90,'1-2 RIR','Volume.'),ex('l3_4','Seated Leg Curl','Hamstrings',3,'12',60,'1-2 RIR','Squeeze.'),ex('l3_5','Standing Calf Raises','Calves',4,'15',45,'1-2 RIR','Calves.')]},
+        { sh:'TUE', t:'Rest', exs:[ex('rl3_1','Walk','Cardio',1,'9k steps',30,'Easy','NEAT.')]},
+        { sh:'WED', t:'Upper Body', exs:[ex('l3_6','Barbell Bench Press','Chest',4,'6-8',120,'1-2 RIR','Strength.'),ex('l3_7','Lat Pulldown','Lats',3,'8-10',90,'1-2 RIR','Width.'),ex('l3_8','Seated DB Press','Shoulders',3,'8-10',90,'1-2 RIR','Delts.'),ex('l3_9','Chest-Supported Row','Back',3,'10',75,'1-2 RIR','Thickness.'),ex('l3_10','Triceps Pushdown','Triceps',3,'12',60,'1-2 RIR','Arms.'),ex('l3_11','DB Curls','Biceps',3,'12',60,'1-2 RIR','Arms.')]},
+        { sh:'THU', t:'Rest', exs:[ex('rl3_2','Walk','Cardio',1,'9k steps',30,'Easy','NEAT.')]},
+        { sh:'FRI', t:'Full Body', exs:[ex('l3_12','Deadlift','Back',3,'5',150,'2 RIR','Pull.'),ex('l3_13','Incline DB Press','Chest',3,'8-10',90,'1-2 RIR','Chest.'),ex('l3_14','Walking Lunges','Legs',3,'10/leg',90,'1-2 RIR','Legs.'),ex('l3_15','Seated Cable Row','Back',3,'10',75,'1-2 RIR','Back.'),ex('l3_16','Hanging Leg Raises','Core',3,'12',45,'1-2 RIR','Core.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('rl3_3','Walk','Cardio',1,'8.5k steps',30,'Easy','Recovery.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('rl3_4','Mobility','Core',1,'10m',30,'Easy','Stretch.')]}
+      ]},
+      home4: { name: '4-Day Home Bodyweight', days: [
+        { sh:'MON', t:'Full Body A', exs:[ex('h4_1','Bodyweight Squats','Legs',3,'12',60,'2-3 RIR','Controlled.'),ex('h4_2','Incline Push-Ups','Chest',3,'8-10',60,'2-3 RIR','Bench/wall.'),ex('h4_3','Chair/Towel Rows','Back',3,'10',60,'2-3 RIR','Squeeze.'),ex('h4_4','Shoulder Taps','Core',2,'20 taps',45,'2 RIR','Hips still.'),ex('h4_5','Plank','Core',3,'30s',45,'2 RIR','Brace.')]},
+        { sh:'TUE', t:'Cardio + Core', exs:[ex('h4_6','Brisk Walk','Cardio',1,'5m',30,'Warmup','Light.'),ex('h4_7','Jumping Jacks','Cardio',3,'30s',45,'Mod','Steady.'),ex('h4_8','High Knees','Cardio',3,'30s',45,'Mod','Low impact.'),ex('h4_9','Mountain Climbers','Core',2,'20',45,'Mod','Slow.'),ex('h4_10','Dead Bug','Core',3,'10',45,'Mod','Core.')]},
+        { sh:'WED', t:'Rest', exs:[ex('rh4_1','Stretching','Core',1,'10m',30,'Easy','Relax.')]},
+        { sh:'THU', t:'Full Body B', exs:[ex('h4_11','Reverse Lunges','Legs',3,'8/leg',60,'2-3 RIR','Soft.'),ex('h4_12','Knee Push-Ups','Chest',3,'6-8',60,'2-3 RIR','Full ROM.'),ex('h4_13','Glute Bridges','Glutes',3,'12',60,'2 RIR','Squeeze.'),ex('h4_14','Pike Push-Ups','Shoulders',2,'6-8',60,'2 RIR','Hips high.'),ex('h4_15','Side Plank','Core',2,'20s/side',45,'2 RIR','Straight.')]},
+        { sh:'FRI', t:'Conditioning', exs:[ex('h4_16','Bodyweight Squats','Legs',3,'30s',30,'Circuit','Clean.'),ex('h4_17','Push-Ups','Chest',3,'30s',30,'Circuit','Steady.'),ex('h4_18','Jumping Jacks','Cardio',3,'30s',30,'Circuit','Move.'),ex('h4_19','Mountain Climbers','Core',3,'30s',60,'Circuit','Rest 60s.')]},
+        { sh:'SAT', t:'Rest', exs:[ex('rh4_2','Walk','Cardio',1,'8k steps',30,'Easy','NEAT.')]},
+        { sh:'SUN', t:'Rest', exs:[ex('rh4_3','Rest','Core',1,'10m',30,'Easy','Recover.')]}
+      ]}
+    };
+
+    const DAY_MODES = { weekday: 'Weekday', busy: 'Busy Day Min', weekend: 'Weekend', travel: 'Travel' };
+    const BATCH_PREP = [
+      'Soak & sprout 250g whole green moong',
+      'Boil 300g chickpeas / rajma for quick bowls',
+      'Cube & marinate 400g low-fat paneer (tikka)',
+      'Wash, chop & box kachumber salad veggies',
+      'Dry-roast makhana & portion roasted chana',
+      'Grind flax seeds & prep chia pudding jars',
+      'Make fresh green coriander-mint chutney',
+      'Fill 2x 1L water bottles & pack gym bag'
+    ];
+    const PROTEIN_RANKS = [
+      ['Soya Chunks (52g P/100g)', 3.5], ['Whole Moong / Dal (24g P)', 6.2],
+      ['Chana Sattu (22g P)', 7.0], ['Roasted Chana (20g P)', 7.5],
+      ['Peanuts (26g P)', 9.5], ['Amul High-Pro Chaas (15g P)', 16.5],
+      ['Firm Tofu (10g P)', 18.0], ['Low-Fat Paneer (18g P)', 22.0],
+      ['Whey Protein (24g P/scoop)', 28.0], ['Greek Yogurt (10g P)', 32.0]
+    ];
+    const AUDIT_PILLARS = [
+      { t:'1. Morning Routine', items:['Woke up at a consistent time','Planned my day','5 mins silence / journaling','Got natural light / fresh air'] },
+      { t:'2. Food Environment', items:['Kept healthy food at home','Limited junk food','Planned meals & snacks','Backed up pantry shelf'] },
+      { t:'3. Healthy Eating', items:['Followed meal structure','Ate mostly whole foods','Stayed in calorie range','Avoided random snacking'] },
+      { t:'4. Protein & Water', items:['Hit daily protein target','Drank 2.5–3.5L water','Protein in every main meal','Carried water bottle'] },
+      { t:'5. Training Habit', items:['Completed planned workout','Gave solid effort (1–2 RIR)','Kept training schedule','Progress over perfection'] },
+      { t:'6. Sleep Habit', items:['Consistent bedtime','7–9 hours sleep','Phone away 90m before bed','Woke up rested'] },
+      { t:'7. Cravings & Emotions', items:['Noticed personal triggers','Used 90s Craving Pause','No emotional bingeing','Consistent on hard day'] }
+    ];
+    const PLANTS_30 = ['Apple','Banana','Papaya','Guava','Pomegranate','Spinach','Methi','Broccoli','Carrot','Cucumber','Tomato','Capsicum','Dudhi','Zucchini','Onion','Garlic','Oats','Brown Rice','Whole Wheat','Bajra','Jowar','Quinoa','Moong Dal','Masoor Dal','Rajma','Chickpeas','Roasted Chana','Almonds','Walnuts','Chia Seeds','Flax Seeds','Pumpkin Seeds','Sesame Seeds','Turmeric','Ginger','Coriander'];
+    const ROADMAP_9 = ['1. Calculate current & target Body Fat %','2. Complete 16-Hour Fasting Test (3–5 days)','3. Choose Fat-Loss Pace (1 vs 0.5 kg/wk)','4. Calculate exact Calories & Macros','5. Build meals with 1-1-1-Fibre Plate Rule','6. Follow Calories, Macros, Lifting & Steps','7. Earn Milestone Rewards (Diet Break/Refeed)','8. Recalculate calories if stalled 2–4 wks','9. Repeat cycle calmly until Target BF%'];
+    const REMARK_CATS = ['All','Win','Diet','Workout','Recovery','Challenge','Action'];
+    const REMARK_MOODS = ['🔥 Strong','😊 Good','😐 Okay','😓 Tired','💪 Focused'];
+    const PHOTO_POSES = ['All','Front','Side','Back','Flex'];
+
+    /***************************************************************************
+     * 3. STATE, VERSIONED DEEP MERGE & 400ms DEBOUNCED AUTO-SAVE
+     ***************************************************************************/
+    function defaultState() {
+      return {
+        version: 8,
+        updatedAt: Date.now(),
+        dark: false,
+        showFps: false,
+        session: { loggedIn: false },
+        profile: { name: 'Athlete', sex: 'male', age: 27, height: 175, startWeight: 76, targetWeight: 68, activity: 1.55, goal: 'steady', neck: 38, waist: 86, hip: 96, targetBF: 15 },
+        macros: { kcal: 1950, pro: 152, carbs: 205, fat: 58, fib: 30, dietType: 'balanced' },
+        identity: 'I am someone who takes care of my body.',
+        votes: 0,
+        dayMode: 'weekday',
+        nonNegLabels: ['Sleep 7–9h / Consistent Wake','Hit Daily Protein Target','Planned Workout (or Min)','Minimum Daily Steps (8k+)','Stay Within Calorie Range'],
+        nonNegLogs: {},
+        ifThen: [
+          'If I cannot complete my full workout → I will do a 20-min Minimum Version.',
+          'If I cannot cook → I will use my Emergency Backup Shelf.',
+          'If I miss my morning walk → I will walk 10 min after dinner.'
+        ],
+        dailyLogs: [],
+        foodDiary: {},
+        pantry: JSON.parse(JSON.stringify(DEFAULT_PANTRY)),
+        cart: [
+          { id: 'c1', name: 'Low-Fat Paneer', qty: 2, unit: '500g', price: 220, bought: false },
+          { id: 'c2', name: 'Amul High-Protein Chaas', qty: 1, unit: '6 pack', price: 150, bought: false },
+          { id: 'c3', name: 'Fresh Veggies & Salad', qty: 1, unit: 'Weekly', price: 250, bought: false }
+        ],
+        batchPrep: {},
+        activeSplit: 'ppl6',
+        dayIdx: 0,
+        busyMin: false,
+        cardioLvl: 'intermediate',
+        workoutHistory: [],
+        prs: {},
+        sets: {},
+        fastTest: ['','','','',''],
+        cycleMode: 'sustainable',
+        cycleStart: todayISO(),
+        cycleWt: 76,
+        plants: [],
+        deloadWks: 1,
+        audit: {},
+        roadmap: {},
+        photoMeta: [],
+        remarks: [],
+        supps: [
+          { n:'Whey Protein (Veg)', how:'1 scoop (24g P)', best:'Post-workout or low-protein meal', ok:false, days:28 },
+          { n:'Creatine Monohydrate', how:'3–5g daily', best:'Anytime with meal (no cycling)', ok:false, days:45 },
+          { n:'Veg Omega-3 (Algae/Flax)', how:'1–2g EPA/DHA', best:'With breakfast/lunch', ok:false, days:30 },
+          { n:'Multivitamin', how:'1 tab daily', best:'With breakfast/lunch', ok:false, days:30 },
+          { n:'Vitamin D3', how:'Per bloodwork', best:'With fat-containing meal', ok:false, days:30 },
+          { n:'Vitamin B12 (Veg)', how:'Methylcobalamin', best:'Morning with breakfast', ok:false, days:30 }
+        ]
+      };
+    }
+
+    function deepMergeState(saved) {
+      const def = defaultState();
+      if (!saved || typeof saved !== 'object') return def;
+      const merged = {
+        ...def, ...saved,
+        version: 8,
+        session: { ...def.session, ...(saved.session || {}) },
+        profile: { ...def.profile, ...(saved.profile || {}) },
+        macros: { ...def.macros, ...(saved.macros || {}) }
+      };
+      if (!Array.isArray(merged.pantry) || merged.pantry.length < 10) merged.pantry = def.pantry;
+      if (!Array.isArray(merged.cart)) merged.cart = def.cart;
+      if (!Array.isArray(merged.dailyLogs)) merged.dailyLogs = [];
+      if (!Array.isArray(merged.workoutHistory)) merged.workoutHistory = [];
+      if (!Array.isArray(merged.supps)) merged.supps = def.supps;
+      if (!Array.isArray(merged.photoMeta)) merged.photoMeta = [];
+      if (!Array.isArray(merged.remarks)) merged.remarks = [];
+      if (!Array.isArray(merged.plants)) merged.plants = [];
+      return merged;
+    }
+
+    let S = defaultState();
+    let tab = 'home';
+    let sub = { diet: 'diary', workout: 'gym', labs: 'body' };
+    let dateOff = 0;
+    let pCat = 'All', pStock = 'all', pSearch = '';
+    let rCat = 'All', rSearch = '', remTab = 'bloating';
+    let fSlot = 'breakfast', fSearch = '', fMult = 1;
+    let photoPose = 'All', cmpA = '', cmpB = '';
+    let remarkCat = 'All', remarkSearch = '';
+    let photoCache = {}; // in-memory cache of dataURLs loaded from IDB/MEM_STORE
+
+    function todayISO() { return new Date().toISOString().split('T')[0]; }
+    function activeISO() { return new Date(Date.now() + dateOff * 86400000).toISOString().split('T')[0]; }
+    function hhmm() { return new Date().toTimeString().slice(0, 5); }
+    function fmtClock(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+
+    function flushSave() {
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      S.updatedAt = Date.now();
+      const t = hhmm();
+      storeHealth.last = t;
+      MEM_STORE.state = S;
+      safeLSSet(LS_KEY, JSON.stringify(S));
+      idbPut(IDB_STATE_STORE, 'state', S);
+      if (S.session.loggedIn) setCookie(S.profile.name, true);
+      const el = document.getElementById('saveTxt');
+      if (el) el.textContent = `Saved ${t}`;
+    }
+    function queueSave() {
+      const el = document.getElementById('saveTxt');
+      if (el) el.textContent = 'Saving...';
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(flushSave, 400);
+    }
+    function forceSave() { flushSave(); toast('Saved across all active layers!'); }
+
+    function safeResetApp() {
+      const keepName = (S && S.profile && S.profile.name) ? S.profile.name : 'Athlete';
+      S = defaultState();
+      S.session.loggedIn = true;
+      S.profile.name = keepName;
+      document.getElementById('errBanner').classList.add('hidden');
+      flushSave();
+      showShell();
+      toast('App safely reset!');
+    }
+
+    window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.session.loggedIn) flushSave(); });
+    window.addEventListener('pagehide', () => { if (S.session.loggedIn) flushSave(); });
+
+    async function boot() {
+      let loaded = null;
+      try {
+        const raw = safeLSGet(LS_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch {}
+
+      if (loaded && loaded.session && loaded.session.loggedIn) {
+        S = deepMergeState(loaded); showShell(); hydratePhotos(); return;
+      }
+
+      const idbData = await idbGet(IDB_STATE_STORE, 'state');
+      if (idbData && idbData.session && idbData.session.loggedIn) {
+        S = deepMergeState(idbData); flushSave(); showShell(); hydratePhotos(); return;
+      }
+
+      const ck = getCookie();
+      if (ck && ck.l === 1) {
+        S = defaultState(); S.session.loggedIn = true; S.profile.name = ck.n || 'Athlete';
+        flushSave(); showShell(); return;
+      }
+
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+    }
+
+    function showShell() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      applyTheme();
+      updateFpsVisibility();
+      render();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      S.profile.name = document.getElementById('lName').value.trim() || 'Athlete';
+      S.profile.goal = document.getElementById('lGoal').value;
+      S.profile.age = Number(document.getElementById('lAge').value) || 27;
+      S.profile.height = Number(document.getElementById('lHt').value) || 175;
+      S.profile.startWeight = Number(document.getElementById('lWt').value) || 76;
+      S.profile.targetWeight = Number(document.getElementById('lGoalWt').value) || 68;
+      S.profile.neck = Number(document.getElementById('lNeck').value) || 38;
+      S.profile.waist = Number(document.getElementById('lWaist').value) || 86;
+      S.cycleWt = S.profile.startWeight;
+      S.cycleMode = S.profile.goal === 'aggressive' ? 'aggressive' : 'sustainable';
+      recalcMacrosFromProfile();
+      S.session.loggedIn = true;
+      flushSave(); showShell();
+      toast(`Welcome ${S.profile.name}!`);
+    }
+
+    function quickStartGuest() {
+      S = defaultState();
+      S.session.loggedIn = true;
+      recalcMacrosFromProfile();
+      flushSave(); showShell();
+      toast('Quick Start ready!');
+    }
+
+    function recalcMacrosFromProfile() {
+      const p = S.profile, w = curWeight();
+      const bmr = Math.round(10 * w + 6.25 * p.height - 5 * p.age + (p.sex === 'female' ? -161 : 5));
+      const tdee = Math.round(bmr * Number(p.activity || 1.55));
+      const adj = { aggressive: -1000, steady: -500, mild: -250, maintain: 0, gain: 250 }[p.goal] ?? -500;
+      const kcal = Math.max(1300, tdee + adj);
+      const dt = S.macros.dietType || 'balanced';
+      const pro = Math.round(w * (dt === 'high_pro' ? 2.4 : 2.0));
+      const fat = Math.round((kcal * (dt === 'low_fat' ? 0.2 : dt === 'low_carb' ? 0.5 : 0.25)) / 9);
+      const carbs = Math.max(40, Math.round((kcal - pro * 4 - fat * 9) / 4));
+      S.macros = { ...S.macros, kcal, pro, carbs, fat, fib: 30 };
+    }
+
+    /***************************************************************************
+     * 4. SINGLE rAF LOOP (120FPS CLOCK, REST TIMER, BREATHING, LIVE FPS METER)
+     ***************************************************************************/
+    let woActive = false, woPaused = false, woStartMs = 0, woElapsed = 0;
+    let restEndMs = 0, restDur = 60, restOn = false;
+    let breathEndMs = 0, breathOn = false, breathDur = 600;
+    let fpsFrames = 0, fpsLast = performance.now(), rafRunning = false;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+        g.gain.setValueAtTime(0.14, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.32);
+      } catch {}
+    }
+
+    function rafTick(now) {
+      if (S.showFps) {
+        fpsFrames++;
+        if (now - fpsLast >= 500) {
+          const fps = Math.round((fpsFrames * 1000) / (now - fpsLast));
+          const el = document.getElementById('fpsPill');
+          if (el) el.textContent = `${fps} FPS`;
+          fpsFrames = 0; fpsLast = now;
+        }
+      }
+      if (woActive && !woPaused) {
+        const sec = Math.floor((now - woStartMs) / 1000) + woElapsed;
+        const el = document.getElementById('woClock');
+        if (el) el.textContent = fmtClock(sec);
+      }
+      if (restOn) {
+        const left = Math.max(0, Math.ceil((restEndMs - now) / 1000));
+        const rc = document.getElementById('restClock'), rr = document.getElementById('restRing');
+        if (rc) rc.textContent = `${left}s`;
+        if (rr) rr.style.strokeDashoffset = (113.1 * (1 - Math.max(0, (restEndMs - now) / (restDur * 1000)))).toFixed(1);
+        if (now >= restEndMs) { stopRest(); playChime(); toast('Rest complete!'); }
+      }
+      if (breathOn) {
+        const leftMs = Math.max(0, breathEndMs - now);
+        const left = Math.ceil(leftMs / 1000);
+        const bc = document.getElementById('breathClock'), bp = document.getElementById('breathPhase');
+        if (bc) bc.textContent = fmtClock(left);
+        if (bp) {
+          const cyc = ((breathDur * 1000 - leftMs) / 1000) % 14;
+          bp.textContent = cyc < 4 ? 'Inhale (4s)' : (cyc < 8 ? 'Hold (4s)' : 'Exhale (6s)');
+        }
+        if (leftMs <= 0) { breathOn = false; playChime(); toast('10-Min Stress Reset Done!'); render(); }
+      }
+      if (S.showFps || woActive || restOn || breathOn) requestAnimationFrame(rafTick);
+      else rafRunning = false;
+    }
+    function ensureRaf() { if (!rafRunning) { rafRunning = true; fpsLast = performance.now(); fpsFrames = 0; requestAnimationFrame(rafTick); } }
+    function updateFpsVisibility() {
+      const el = document.getElementById('fpsPill');
+      if (el) el.classList.toggle('hidden', !S.showFps);
+      if (S.showFps) ensureRaf();
+    }
+
+    /***************************************************************************
+     * 5. HELPERS, DATA ACCESSORS, SHEET & TOAST
+     ***************************************************************************/
+    function toast(msg) {
+      const w = document.getElementById('toastWrap');
+      if (!w) return;
+      const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
+      w.appendChild(d); setTimeout(() => d.remove(), 2000);
+    }
+    function openSheet(html) {
+      document.getElementById('sheetBody').innerHTML = html;
+      document.getElementById('sheetOverlay').classList.add('open');
+    }
+    function closeSheet() {
+      document.getElementById('sheetOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      if (cravingTimer) { clearInterval(cravingTimer); cravingTimer = null; }
+    }
+    function applyTheme() {
+      document.body.classList.toggle('dark', !!S.dark);
+      const tb = document.getElementById('themeBtn');
+      if (tb) tb.textContent = S.dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() { S.dark = !S.dark; applyTheme(); queueSave(); }
+    function setTab(t, s = null) { tab = t; if (s && sub[t] !== undefined) sub[t] = s; render(); window.scrollTo(0, 0); }
+    function setSub(s) { sub[tab] = s; render(); }
+
+    function dayLog(iso = activeISO()) {
+      let l = S.dailyLogs.find(x => x.date === iso);
+      if (!l) { l = { date: iso, weight: 0, water: 0, steps: 0, sleep: 0, windDown: false }; S.dailyLogs.unshift(l); }
+      return l;
+    }
+    function diaryFor(iso = activeISO()) {
+      if (!S.foodDiary[iso]) S.foodDiary[iso] = { breakfast: [], mid_morning: [], lunch: [], evening: [], dinner: [] };
+      return S.foodDiary[iso];
+    }
+    function diaryTotals(iso = activeISO()) {
+      const d = diaryFor(iso);
+      const t = { kcal: 0, pro: 0, c: 0, f: 0, fib: 0, bySlot: {} };
+      MEAL_SLOTS.forEach(s => {
+        let sk = 0;
+        (d[s.id] || []).forEach(it => { sk += it.kcal; t.kcal += it.kcal; t.pro += it.pro; t.c += it.c; t.f += it.f; t.fib += (it.fib || 0); });
+        t.bySlot[s.id] = Math.round(sk);
+      });
+      t.kcal = Math.round(t.kcal); t.pro = Math.round(t.pro); t.c = Math.round(t.c); t.f = Math.round(t.f); t.fib = Math.round(t.fib);
+      return t;
+    }
+    function curWeight() {
+      const w = S.dailyLogs.filter(l => l.weight > 0).sort((a, b) => a.date.localeCompare(b.date));
+      return w.length ? Number(w[w.length - 1].weight) : Number(S.profile.startWeight);
+    }
+    function roll7Weight() {
+      const w = S.dailyLogs.filter(l => l.weight > 0).sort((a, b) => a.date.localeCompare(b.date)).slice(-7);
+      if (!w.length) return curWeight();
+      return Number((w.reduce((a, b) => a + Number(b.weight), 0) / w.length).toFixed(1));
+    }
+
+    /***************************************************************************
+     * 6. CENTER '+' QUICK-LOG FAB
+     ***************************************************************************/
+    let cravingTimer = null;
+
+    function openQuickLog() {
+      const l = dayLog();
+      const wt = l.weight || curWeight();
+      openSheet(`
+        <div class="row-between">
+          <h2 class="h2">⚡ Quick Log</h2>
+          <button type="button" onclick="closeSheet()" class="btn-icon" style="width:36px;height:36px;">✕</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" onclick="quickBump('water',0.5)" class="card-alt stack-sm" style="text-align:left;gap:4px;">
+            <div class="row-between"><span class="xs xbold">💧 Water</span><span class="xxs xbold" style="color:var(--sky)">+0.5L</span></div>
+            <div id="qlWater" class="h3 tab-nums" style="color:var(--sky)">${l.water}L / 3.5L</div>
+          </button>
+          <button type="button" onclick="quickBump('steps',1000)" class="card-alt stack-sm" style="text-align:left;gap:4px;">
+            <div class="row-between"><span class="xs xbold">👟 Steps</span><span class="xxs xbold" style="color:var(--amber)">+1,000</span></div>
+            <div id="qlSteps" class="h3 tab-nums" style="color:var(--amber)">${l.steps.toLocaleString()} / 9,000</div>
+          </button>
+        </div>
+        <form onsubmit="saveQuickWeight(event)" class="row">
+          <input id="qlWtIn" type="number" step="0.1" value="${wt}" class="inp tab-nums bold" placeholder="Weight kg" required />
+          <button type="submit" class="btn btn-primary" style="flex-shrink:0;">Save kg</button>
+        </form>
+        <div class="grid-2">
+          <button type="button" onclick="openFoodPicker('breakfast')" class="card-alt row xbold xs" style="padding:11px;"><span>🍽️</span><span>Log Food</span></button>
+          <button type="button" onclick="closeSheet(); setTab('workout','gym'); if(!woActive) startWo();" class="card-alt row xbold xs" style="padding:11px;"><span>🏋️</span><span>Start Workout</span></button>
+          <button type="button" onclick="openAddPhotoModal()" class="card-alt row xbold xs" style="padding:11px;"><span>📸</span><span>Progress Photo</span></button>
+          <button type="button" onclick="openAddRemarkModal()" class="card-alt row xbold xs" style="padding:11px;"><span>📝</span><span>Add Remark</span></button>
+          <button type="button" onclick="openAddPantryModal()" class="card-alt row xbold xs" style="padding:11px;"><span>📦</span><span>Pantry Item</span></button>
+          <button type="button" onclick="openCravingPause()" class="card-alt row xbold xs" style="padding:11px;"><span>🧘</span><span>Craving Pause</span></button>
+        </div>
+      `);
+    }
+
+    function quickBump(field, delta) {
+      patchMetric(field, delta);
+      const l = dayLog();
+      if (field === 'water') { const el = document.getElementById('qlWater'); if (el) el.textContent = `${l.water}L / 3.5L`; }
+      else if (field === 'steps') { const el = document.getElementById('qlSteps'); if (el) el.textContent = `${l.steps.toLocaleString()} / 9,000`; }
+    }
+    function saveQuickWeight(e) {
+      e.preventDefault();
+      dayLog().weight = Number(document.getElementById('qlWtIn').value);
+      S.votes++; flushSave(); closeSheet(); render(); toast('Weight saved!');
+    }
+    function openWeightModal() {
+      const l = dayLog();
+      openSheet(`
+        <div class="row-between"><h2 class="h2">⚖️ Log Today's Weight</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <form onsubmit="saveWeight(event)" class="stack-sm">
+          <input id="wtIn" type="number" step="0.1" value="${l.weight || curWeight()}" class="inp tab-nums xbold" style="font-size:18px;" required />
+          <button type="submit" class="btn btn-primary btn-full">Save Weight (kg) ✓</button>
+        </form>
+      `);
+    }
+    function saveWeight(e) {
+      e.preventDefault();
+      dayLog().weight = Number(document.getElementById('wtIn').value);
+      S.votes++; flushSave(); closeSheet(); render(); toast('Weight logged!');
+    }
+
+    /***************************************************************************
+     * 7. MASTER RENDERER
+     ***************************************************************************/
+    function subChips(items, cur) {
+      return `<div class="hscroll">${items.map(i => `<button type="button" onclick="setSub('${i[0]}')" class="chip ${cur === i[0] ? 'active' : ''}">${i[1]}</button>`).join('')}</div>`;
+    }
+
+    function render() {
+      const hs = document.getElementById('hdrSub');
+      if (hs) hs.textContent = `${S.profile.name} • ${curWeight()} kg → ${S.profile.targetWeight} kg`;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      const mv = document.getElementById('mainView');
+      if (tab === 'home') mv.innerHTML = renderHome();
+      else if (tab === 'diet') {
+        let h = subChips([['diary','Diary'],['plans','Plans'],['recipes','Recipes (20)'],['pantry','Pantry & ₹ (66)']], sub.diet);
+        if (sub.diet === 'diary') h += renderDiary();
+        else if (sub.diet === 'plans') h += renderPlans();
+        else if (sub.diet === 'recipes') h += renderRecipes();
+        else h += renderPantry();
+        mv.innerHTML = h;
+      } else if (tab === 'workout') {
+        let h = subChips([['gym','Active Gym'],['programs','All 9 Splits'],['cardio','Cardio & 12-Wk'],['history','History & PRs']], sub.workout);
+        if (sub.workout === 'gym') h += renderGym();
+        else if (sub.workout === 'programs') h += renderPrograms();
+        else if (sub.workout === 'cardio') h += renderCardio();
+        else h += renderWoHistory();
+        mv.innerHTML = h;
+      } else {
+        let h = subChips([['body','Body & Macros'],['recovery','Recovery & Gut'],['photos','📸 Photos'],['remarks','📝 Remarks'],['settings','Settings']], sub.labs);
+        if (sub.labs === 'body') h += renderBodyMacros();
+        else if (sub.labs === 'recovery') h += renderRecovery();
+        else if (sub.labs === 'photos') h += renderPhotos();
+        else if (sub.labs === 'remarks') h += renderRemarks();
+        else h += renderSettings();
+        mv.innerHTML = h;
+      }
+    }
+
+    /***************************************************************************
+     * 8. TAB 1: HOME (GRANULAR DOM PATCHING + SVG CHARTS + MODULE 1)
+     ***************************************************************************/
+    function svgWeightChart() {
+      const wLogs = S.dailyLogs.filter(l => l.weight > 0).sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
+      const pts = wLogs.length ? wLogs.map(l => Number(l.weight)) : [S.profile.startWeight, S.profile.startWeight];
+      if (pts.length === 1) pts.push(pts[0]);
+      const min = Math.min(...pts) - 0.5, max = Math.max(...pts) + 0.5, rng = Math.max(1, max - min);
+      const coords = pts.map((v, i) => {
+        const x = 10 + (i / (pts.length - 1)) * 280;
+        const y = 78 - ((v - min) / rng) * 64;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `
+        <svg viewBox="0 0 300 90" width="100%" height="90" style="display:block;">
+          <polyline fill="none" stroke="var(--emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+          ${pts.map((v, i) => {
+            const x = 10 + (i / (pts.length - 1)) * 280;
+            const y = 78 - ((v - min) / rng) * 64;
+            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="var(--emerald)" />`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderHome() {
+      const iso = activeISO();
+      const dLbl = dateOff === 0 ? 'Today' : (dateOff === -1 ? 'Yesterday' : iso);
+      const l = dayLog(iso), tot = diaryTotals(iso), m = S.macros;
+      const left = Math.max(0, m.kcal - tot.kcal);
+      const pct = Math.min(100, Math.round((tot.kcal / Math.max(1, m.kcal)) * 100));
+      const off = (263.9 * (1 - pct / 100)).toFixed(1);
+      const wPct = Math.min(100, Math.round((l.water / 3.5) * 100));
+      const sPct = Math.min(100, Math.round((l.steps / 10000) * 100));
+      const sp = SPLITS[S.activeSplit] || SPLITS.ppl6;
+      const day = sp.days[S.dayIdx] || sp.days[0];
+      if (!S.nonNegLogs[iso]) S.nonNegLogs[iso] = [false,false,false,false,false];
+      const nn = S.nonNegLogs[iso];
+      const nnScore = nn.filter(Boolean).length;
+      const openActions = S.remarks.filter(r => r.action && !r.done).length;
+
+      const mbar = (lbl, cur, trg, col) => `
+        <div class="stack-sm" style="gap:3px;">
+          <div class="row-between xxs bold tab-nums"><span>${lbl}</span><span class="muted"><b style="color:var(--text)">${cur}g</b>/${trg}g</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round((cur / Math.max(1, trg)) * 100))}%;background:${col};"></div></div>
+        </div>`;
+
+      return `
+        <div class="row-between">
+          <div class="row card" style="padding:4px 6px;border-radius:12px;">
+            <button type="button" onclick="dateOff--; render();" class="btn-icon" style="width:28px;height:28px;">‹</button>
+            <span class="xs xbold tab-nums" style="padding:0 6px;">${dLbl}</span>
+            <button type="button" onclick="if(dateOff<0){dateOff++; render();}" class="btn-icon" style="width:28px;height:28px;opacity:${dateOff===0?0.35:1};">›</button>
+          </div>
+          <div class="hscroll">
+            ${Object.entries(DAY_MODES).map(([k, v]) => `<button type="button" onclick="S.dayMode='${k}'; S.busyMin=(k==='busy'); queueSave(); render();" class="chip ${S.dayMode===k?'active':''}">${v}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Calorie Ring & 4 Macro Bars -->
+        <div class="card stack">
+          <div style="display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;">
+            <div style="position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+              <svg width="110" height="110" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--alt)" stroke-width="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="${tot.kcal>m.kcal?'var(--coral)':'var(--emerald)'}" stroke-width="8" stroke-dasharray="263.9" stroke-dashoffset="${off}" stroke-linecap="round" />
+              </svg>
+              <div style="position:absolute;text-align:center;" class="tab-nums">
+                <div style="font-size:20px;font-weight:900;line-height:1;">${left}</div>
+                <div class="xxs muted bold">kcal left</div>
+                <div class="xxs xbold" style="color:var(--emerald);margin-top:2px;">${tot.kcal}/${m.kcal}</div>
+              </div>
+            </div>
+            <div class="stack-sm">
+              ${mbar('Protein', tot.pro, m.pro, 'var(--emerald)')}
+              ${mbar('Carbs', tot.c, m.carbs, 'var(--sky)')}
+              ${mbar('Fats', tot.f, m.fat, 'var(--amber)')}
+              ${mbar('Fibre', tot.fib, m.fib || 30, 'var(--indigo)')}
+            </div>
+          </div>
+          <div class="grid-3">
+            <button type="button" onclick="openFoodPicker('breakfast')" class="btn btn-primary" style="grid-column:span 2;">+ Track Food</button>
+            <button type="button" onclick="openCravingPause()" class="btn btn-amber">⏸️ Pause</button>
+          </div>
+        </div>
+
+        <!-- 2x2 HealthifyMe Tracker Grid (Granular DOM Patching) -->
+        <div class="grid-2">
+          <div class="card stack-sm">
+            <div class="row-between"><span class="xs xbold">💧 Water</span><span id="wVal" class="xs xbold tab-nums" style="color:var(--sky)">${l.water}/3.5L</span></div>
+            <div class="bar-track"><div id="wBar" class="bar-fill" style="width:${wPct}%;background:var(--sky);"></div></div>
+            <div class="grid-2" style="gap:6px;">
+              <button type="button" onclick="patchMetric('water',0.25)" class="btn btn-sm" style="background:var(--sky-soft);color:var(--sky);">+0.25L</button>
+              <button type="button" onclick="patchMetric('water',0.5)" class="btn btn-sm" style="background:var(--sky-soft);color:var(--sky);">+0.5L</button>
+            </div>
+          </div>
+          <div class="card stack-sm">
+            <div class="row-between"><span class="xs xbold">👟 Steps</span><span id="sVal" class="xs xbold tab-nums" style="color:var(--amber)">${l.steps.toLocaleString()}</span></div>
+            <div class="bar-track"><div id="sBar" class="bar-fill" style="width:${sPct}%;background:var(--amber);"></div></div>
+            <button type="button" onclick="patchMetric('steps',1000)" class="btn btn-sm btn-amber btn-full">+1,000 Steps</button>
+          </div>
+          <div class="card stack-sm">
+            <div class="row-between"><span class="xs xbold">😴 Sleep</span><span id="slVal" class="xs xbold tab-nums" style="color:var(--indigo)">${l.sleep||0}h</span></div>
+            <select onchange="patchSleep(this.value)" class="inp" style="padding:6px 8px;font-size:12px;">
+              ${[0,5,5.5,6,6.5,7,7.5,8,8.5,9].map(h => `<option value="${h}" ${Number(l.sleep)===h?'selected':''}>${h===0?'Select hrs':h+' hrs'}</option>`).join('')}
+            </select>
+          </div>
+          <div class="card stack-sm">
+            <div class="row-between"><span class="xs xbold">🏋️ Workout</span><span class="xxs xbold" style="color:var(--emerald)">${day.sh}</span></div>
+            <div class="xxs muted trunc">${day.t}</div>
+            <button type="button" onclick="setTab('workout','gym')" class="btn btn-sm btn-soft btn-full">Start Lift →</button>
+          </div>
+        </div>
+
+        <!-- Quick Cards: Progress Photos & Remarks -->
+        <div class="grid-2">
+          <button type="button" onclick="setTab('labs','photos')" class="card stack-sm" style="text-align:left;">
+            <div class="row-between"><span class="xs xbold">📸 Progress Photos</span><span class="pill pill-em tab-nums">${S.photoMeta.length}</span></div>
+            <div class="xxs muted">Before/After &amp; pose log</div>
+          </button>
+          <button type="button" onclick="setTab('labs','remarks')" class="card stack-sm" style="text-align:left;">
+            <div class="row-between"><span class="xs xbold">📝 Remarks</span><span class="pill ${openActions?'pill-am':'pill-em'} tab-nums">${openActions} open</span></div>
+            <div class="xxs muted">Wins &amp; action journal</div>
+          </button>
+        </div>
+
+        <!-- Inline SVG 7-Day Weight Trend -->
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div class="tab-nums"><h2 class="h2">⚖️ Weight Trend</h2><div class="xxs muted">Now: <b>${curWeight()} kg</b> • 7d Avg: <b style="color:var(--emerald)">${roll7Weight()} kg</b></div></div>
+            <button type="button" onclick="openWeightModal()" class="btn btn-sm btn-primary">+ Log</button>
+          </div>
+          ${svgWeightChart()}
+        </div>
+
+        <!-- Module 1 Habits: Identity + Personal 5 + If-Then -->
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div><h2 class="h2">🪪 Identity &amp; Personal 5</h2><div class="xxs muted tab-nums">Identity Votes: <b id="voteCount">${S.votes}</b></div></div>
+            <span id="nnBadge" class="pill pill-em tab-nums">${nnScore}/5</span>
+          </div>
+          <input value="${S.identity.replace(/"/g,'&quot;')}" oninput="S.identity=this.value; queueSave();" class="inp xs bold" />
+          <div class="stack-sm" style="gap:6px;">
+            ${S.nonNegLabels.map((lbl, i) => `
+              <label id="nnRow_${i}" class="card-alt row xs" style="cursor:pointer;${nn[i]?'background:var(--emerald-soft);border-color:var(--emerald);font-weight:700;':''}">
+                <input type="checkbox" ${nn[i]?'checked':''} onchange="patchNonNeg(${i}, this.checked)" style="accent-color:var(--emerald);width:16px;height:16px;" />
+                <span>${lbl}</span>
+              </label>
+            `).join('')}
+          </div>
+          <button type="button" onclick="openIfThen()" class="btn btn-alt btn-full">⚡ View / Edit If-Then Rules</button>
+        </div>
+      `;
+    }
+
+    function patchMetric(field, delta) {
+      const l = dayLog();
+      l[field] = Number((Number(l[field] || 0) + delta).toFixed(2));
+      S.votes++; queueSave();
+      if (field === 'water') {
+        const v = document.getElementById('wVal'), b = document.getElementById('wBar');
+        if (v) v.textContent = `${l.water}/3.5L`;
+        if (b) b.style.width = `${Math.min(100, Math.round((l.water / 3.5) * 100))}%`;
+      } else if (field === 'steps') {
+        const v = document.getElementById('sVal'), b = document.getElementById('sBar');
+        if (v) v.textContent = l.steps.toLocaleString();
+        if (b) b.style.width = `${Math.min(100, Math.round((l.steps / 10000) * 100))}%`;
+      }
+      const vc = document.getElementById('voteCount'); if (vc) vc.textContent = S.votes;
+      toast(`+${delta} ${field}`);
+    }
+    function patchSleep(val) {
+      dayLog().sleep = Number(val); queueSave();
+      const el = document.getElementById('slVal'); if (el) el.textContent = `${val}h`;
+      toast(`Sleep: ${val}h`);
+    }
+    function patchNonNeg(i, checked) {
+      const iso = activeISO();
+      if (!S.nonNegLogs[iso]) S.nonNegLogs[iso] = [false,false,false,false,false];
+      S.nonNegLogs[iso][i] = checked;
+      if (checked) S.votes++;
+      queueSave();
+      const row = document.getElementById(`nnRow_${i}`);
+      if (row) {
+        row.style.background = checked ? 'var(--emerald-soft)' : 'var(--alt)';
+        row.style.borderColor = checked ? 'var(--emerald)' : 'var(--border)';
+        row.style.fontWeight = checked ? '700' : '400';
+      }
+      const badge = document.getElementById('nnBadge');
+      if (badge) badge.textContent = `${S.nonNegLogs[iso].filter(Boolean).length}/5`;
+      const vc = document.getElementById('voteCount'); if (vc) vc.textContent = S.votes;
+    }
+
+    function openCravingPause() {
+      if (cravingTimer) { clearInterval(cravingTimer); cravingTimer = null; }
+      const qs = ['Am I physically hungry right now?','Have I eaten enough protein today?','Am I tired or sleep-deprived?','Am I stressed from work?','Am I simply bored?','Will a 10-min walk or tea help first?'];
+      openSheet(`
+        <div class="row-between"><h2 class="h2">🧘 90-Sec Craving Pause</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <div class="card-alt row-between">
+          <div><div class="xxs muted bold">PAUSE TIMER</div><div id="cravClock" class="h2 tab-nums" style="color:var(--emerald)">01:30</div></div>
+          <button type="button" onclick="startCraving90()" class="btn btn-primary btn-sm">▶ Start 90s</button>
+        </div>
+        <div class="stack-sm">${qs.map((q, i) => `<label class="card-alt row xs" style="cursor:pointer;"><input type="checkbox" style="accent-color:var(--emerald);" /><span>${i+1}. ${q}</span></label>`).join('')}</div>
+        <button type="button" onclick="S.votes++; queueSave(); closeSheet(); toast('Mindful pause complete! +1 Vote');" class="btn btn-primary btn-full">I Paused Mindfully ✓</button>
+      `);
+    }
+    function startCraving90() {
+      if (cravingTimer) clearInterval(cravingTimer);
+      let left = 90;
+      const el = document.getElementById('cravClock');
+      if (el) el.textContent = fmtClock(left);
+      cravingTimer = setInterval(() => {
+        left--;
+        const c = document.getElementById('cravClock');
+        if (c) c.textContent = fmtClock(Math.max(0, left));
+        if (left <= 0) { clearInterval(cravingTimer); cravingTimer = null; playChime(); toast('90s Craving Pause complete!'); }
+      }, 1000);
+    }
+    function openIfThen() {
+      openSheet(`
+        <div class="row-between"><h2 class="h2">⚡ If-Then Rules</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <div class="stack-sm">${S.ifThen.map((r, i) => `<div class="card-alt row-between xs"><span>${r}</span><button type="button" onclick="S.ifThen.splice(${i},1); queueSave(); openIfThen();" class="muted bold">✕</button></div>`).join('')}</div>
+        <form onsubmit="event.preventDefault(); S.ifThen.push(document.getElementById('ifIn').value.trim()); queueSave(); openIfThen();" class="row">
+          <input id="ifIn" class="inp xs" placeholder="If [trigger] → I will [action]" required />
+          <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+        </form>
+      `);
+    }
+
+    /***************************************************************************
+     * 9. TAB 2: DIET (DIARY + PLANS + RECIPES + FULL 66-ITEM PANTRY & ₹ OS)
+     ***************************************************************************/
+    function openFoodPicker(slotId) { fSlot = slotId; fSearch = ''; fMult = 1; drawFoodPicker(); }
+    function drawFoodPicker() {
+      const s = MEAL_SLOTS.find(x => x.id === fSlot) || MEAL_SLOTS[0];
+      const q = fSearch.toLowerCase();
+      const list = FOOD_DB.filter(f => !q || f.name.toLowerCase().includes(q));
+      openSheet(`
+        <div class="row-between"><h2 class="h2">${s.icon} Add to ${s.name}</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <input value="${fSearch}" oninput="fSearch=this.value; drawFoodPicker();" class="inp" placeholder="🔍 Search 55 Indian/Gujarati veg foods..." />
+        <div class="row-between xs"><span class="muted bold">Serving:</span><div class="row">${[0.5,1,1.5,2].map(m => `<button type="button" onclick="fMult=${m}; drawFoodPicker();" class="chip ${fMult===m?'active':''}">${m}x</button>`).join('')}</div></div>
+        <div class="stack-sm" style="max-height:50vh;overflow-y:auto;">
+          ${list.map(f => `
+            <div class="card-alt row-between list-item">
+              <div style="min-width:0;" class="tab-nums">
+                <div class="xs xbold trunc">${f.name}</div>
+                <div class="xxs muted">${Math.round(f.kcal*fMult)} kcal • <b style="color:var(--emerald)">${(f.pro*fMult).toFixed(1)}g P</b> • ${(f.c*fMult).toFixed(0)}g C</div>
+              </div>
+              <button type="button" onclick="addFood('${f.id}')" class="btn btn-primary btn-sm">+ Add</button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+    function addFood(id) {
+      const f = FOOD_DB.find(x => x.id === id); if (!f) return;
+      diaryFor()[fSlot].push({ name: `${f.name}${fMult!==1?` (${fMult}x)`:''}`, kcal: Math.round(f.kcal*fMult), pro: Number((f.pro*fMult).toFixed(1)), c: Number((f.c*fMult).toFixed(1)), f: Number((f.f*fMult).toFixed(1)), fib: Number((f.fib*fMult).toFixed(1)) });
+      S.votes++; queueSave(); render(); toast(`Added ${f.name}`);
+    }
+
+    function renderDiary() {
+      const iso = activeISO(), d = diaryFor(iso), tot = diaryTotals(iso), m = S.macros;
+      return `
+        <div class="card row-between xs tab-nums">
+          <span><b>${tot.kcal}</b>/${m.kcal} kcal</span>
+          <span style="color:var(--emerald)" class="xbold">P: ${tot.pro}g</span>
+          <span style="color:var(--sky)" class="bold">C: ${tot.c}g</span>
+          <span style="color:var(--amber)" class="bold">F: ${tot.f}g</span>
+          <span style="color:var(--indigo)" class="bold">Fib: ${tot.fib}g</span>
+        </div>
+        ${MEAL_SLOTS.map(s => {
+          const items = d[s.id] || [];
+          return `
+            <div class="card stack-sm">
+              <div class="row-between">
+                <div class="row"><span>${s.icon}</span><div class="tab-nums"><div class="h3">${s.name}</div><div class="xxs muted">${tot.bySlot[s.id]||0} / ${Math.round(m.kcal*s.pct)} kcal</div></div></div>
+                <button type="button" onclick="openFoodPicker('${s.id}')" class="btn btn-soft btn-sm">+ Add Food</button>
+              </div>
+              ${items.map((it, idx) => `
+                <div class="row-between xs tab-nums" style="border-top:1px solid var(--border);padding-top:6px;">
+                  <div style="min-width:0;"><div class="bold trunc">${it.name}</div><div class="xxs muted">${it.kcal} kcal • ${it.pro}g P • ${it.fib||0}g Fib</div></div>
+                  <button type="button" onclick="diaryFor('${iso}')['${s.id}'].splice(${idx},1); queueSave(); render();" class="muted bold" style="padding:4px 8px;">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderPlans() {
+      const daysEl = Math.max(1, Math.floor((Date.now() - new Date(S.cycleStart).getTime()) / 86400000) + 1);
+      const tDays = S.cycleMode === 'aggressive' ? 14 : 28;
+      const lost = Number(Math.max(0, S.cycleWt - curWeight()).toFixed(1));
+      return `
+        <div class="card stack-sm">
+          <h2 class="h2">⚡ 1-Tap Veg Calorie Plans (Module 2)</h2>
+          ${Object.entries(VEG_PLANS).map(([k, p]) => `
+            <div class="card-alt row-between">
+              <div class="tab-nums"><div class="xs xbold">${p.name}</div><div class="xxs xbold" style="color:var(--emerald)">${p.kcal} kcal • ${p.pro}g Protein</div></div>
+              <button type="button" onclick="loadPlan('${k}')" class="btn btn-primary btn-sm">Load Day ✓</button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">🍽️ 1-1-1-Fibre Plate Rule</h2>
+          <div class="grid-2 xxs xbold">
+            <div class="card-alt" style="color:var(--emerald)">1/3 Protein (Paneer/Tofu/Whey)</div>
+            <div class="card-alt" style="color:var(--sky)">1/3 Carbs (Roti/Rice/Oats)</div>
+            <div class="card-alt" style="color:var(--amber)">1 Healthy Fat (Ghee/Nuts)</div>
+            <div class="card-alt" style="color:var(--indigo)">1 Fibre (Salad/Veggies)</div>
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">⏱️ 16-Hour Hunger Test (9 PM → 1 PM)</h2>
+          <div class="grid-5">
+            ${S.fastTest.map((f, i) => `<button type="button" onclick="S.fastTest[${i}]=('${f}'===''?'calm':'${f}'==='calm'?'hungry':''); queueSave(); render();" class="btn btn-sm" style="flex-direction:column;background:${f==='calm'?'var(--emerald)':f==='hungry'?'var(--amber)':'var(--alt)'};color:${f?'#fff':'var(--muted)'};"><span>D${i+1}</span><span class="xxs">${f||'Tap'}</span></button>`).join('')}
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between">
+            <h2 class="h2">🏆 Cycle &amp; Diet Break / Refeed</h2>
+            <div class="row"><button type="button" onclick="S.cycleMode='aggressive'; queueSave(); render();" class="chip ${S.cycleMode==='aggressive'?'active':''}">14d</button><button type="button" onclick="S.cycleMode='sustainable'; queueSave(); render();" class="chip ${S.cycleMode==='sustainable'?'active':''}">28d</button></div>
+          </div>
+          <div class="row-between xs bold tab-nums"><span>Day ${daysEl}/${tDays}</span><span style="color:var(--emerald)">${lost}/2.0 kg lost</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.round((daysEl/tDays)*100))}%;background:var(--emerald);"></div></div>
+          <div class="xxs muted">${S.cycleMode==='aggressive'?'Earn a 7-Day Diet Break at maintenance calories.':'Earn a 1-Day Clean Carb Refeed (+300 kcal).'}</div>
+        </div>
+      `;
+    }
+    function loadPlan(k) {
+      const p = VEG_PLANS[k]; if (!p) return;
+      const d = { breakfast: [], mid_morning: [], lunch: [], evening: [], dinner: [] };
+      p.entries.forEach(e => d[e[0]].push({ name: e[1], kcal: e[2], pro: e[3], c: e[4], f: e[5], fib: e[6] }));
+      S.foodDiary[activeISO()] = d; flushSave(); setSub('diary'); toast(`Loaded ${p.name}!`);
+    }
+
+    function renderRecipes() {
+      const cats = ['All','Breakfast','Lunch/Dinner','Snacks','Hostel/Quick'];
+      const q = rSearch.toLowerCase();
+      const list = RECIPES.filter(r => (rCat==='All'||r.cat===rCat) && (!q||r.name.toLowerCase().includes(q)||r.ing.toLowerCase().includes(q)));
+      return `
+        <input value="${rSearch}" oninput="rSearch=this.value; render();" class="inp" placeholder="🔍 Search 20 Indian/Gujarati veg recipes..." />
+        <div class="hscroll">${cats.map(c => `<button type="button" onclick="rCat='${c}'; render();" class="chip ${rCat===c?'active':''}">${c}</button>`).join('')}</div>
+        <div class="stack-sm">
+          ${list.map(r => `
+            <div class="card stack-sm list-item">
+              <div class="row-between">
+                <div style="min-width:0;"><div class="xxs xbold" style="color:var(--emerald)">${r.cat} • ⏱ ${r.time}</div><div class="h3 trunc">${r.name}</div></div>
+                <button type="button" onclick="logRecipe('${r.id}')" class="btn btn-soft btn-sm">+ Log</button>
+              </div>
+              <div class="xs bold tab-nums">${r.kcal} kcal • <span style="color:var(--emerald)">${r.pro}g P</span> • ${r.c}g C • ${r.f}g F</div>
+              <details class="xxs muted"><summary class="xbold" style="color:var(--text);cursor:pointer;">Ingredients &amp; Directions</summary><p style="margin:6px 0 4px;"><b>Ingredients:</b> ${r.ing}</p><p style="margin:0;"><b>Steps:</b> ${r.steps}</p></details>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    function logRecipe(id) {
+      const r = RECIPES.find(x => x.id === id); if (!r) return;
+      const sl = r.cat==='Breakfast'?'breakfast':(r.cat==='Snacks'?'evening':'lunch');
+      diaryFor()[sl].push({ name: r.name, kcal: r.kcal, pro: r.pro, c: r.c, f: r.f, fib: r.fib });
+      S.votes++; queueSave(); toast(`Logged ${r.name}!`);
+    }
+
+    function pantryStats() {
+      let inC = 0, lowOut = 0, reorder = 0;
+      S.pantry.forEach(p => { if (p.status === 'in') inC++; else { lowOut++; reorder += Number(p.price || 0); } });
+      return { total: S.pantry.length, inC, lowOut, reorder };
+    }
+
+    function renderPantry() {
+      const st = pantryStats();
+      const q = pSearch.toLowerCase();
+      const list = S.pantry.filter(p =>
+        (pCat === 'All' || p.cat === pCat) &&
+        (pStock === 'all' || (pStock === 'lowout' && p.status !== 'in') || (pStock === 'in' && p.status === 'in')) &&
+        (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
+      let cartTot = 0, cartRem = 0;
+      S.cart.forEach(c => { const v = (Number(c.qty)||1) * (Number(c.price)||0); cartTot += v; if (!c.bought) cartRem += v; });
+      const bpDone = BATCH_PREP.filter((_, i) => S.batchPrep[i]).length;
+
+      return `
+        <div class="grid-4 tab-nums">
+          <div class="card" style="padding:10px;text-align:center;"><div class="xxs muted bold">TOTAL</div><div id="kpTot" class="h2">${st.total}</div></div>
+          <div class="card" style="padding:10px;text-align:center;"><div class="xxs muted bold">IN STOCK</div><div id="kpIn" class="h2" style="color:var(--emerald)">${st.inC}</div></div>
+          <div class="card" style="padding:10px;text-align:center;"><div class="xxs muted bold">LOW/OUT</div><div id="kpLow" class="h2" style="color:var(--amber)">${st.lowOut}</div></div>
+          <div class="card" style="padding:10px;text-align:center;"><div class="xxs muted bold">REORDER</div><div id="kpRs" class="h2" style="color:var(--coral)">₹${st.reorder}</div></div>
+        </div>
+        <div class="row">
+          <input value="${pSearch}" oninput="pSearch=this.value; render();" class="inp" placeholder="🔍 Search 66 veg staples..." />
+          <button type="button" onclick="openAddPantryModal()" class="btn btn-primary btn-sm" style="flex-shrink:0;">+ Item</button>
+        </div>
+        <div class="hscroll">${PANTRY_CATS.map(c => `<button type="button" onclick="pCat='${c}'; render();" class="chip ${pCat===c?'active':''}">${c}</button>`).join('')}</div>
+        <div class="row-between">
+          <div class="row">${[['all','All'],['lowout','Low & Out'],['in','In Stock']].map(([k,l]) => `<button type="button" onclick="pStock='${k}'; render();" class="chip ${pStock===k?'active':''}">${l}</button>`).join('')}</div>
+          <button type="button" onclick="syncLowToCart()" class="btn btn-soft btn-sm">🛒 Sync Low/Out</button>
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between"><h2 class="h2">🧺 Veg Pantry Inventory (${list.length})</h2><span class="xxs muted">Tap badge to cycle</span></div>
+          ${list.map(p => {
+            const cls = p.status==='in'?'st-in':(p.status==='low'?'st-low':'st-out');
+            const lbl = p.status==='in'?'In Stock':(p.status==='low'?'Low':'Out');
+            return `
+              <div class="card-alt row-between list-item" style="padding:8px 10px;">
+                <div style="min-width:0;">
+                  <div class="xs xbold trunc">${p.name}</div>
+                  <div class="xxs muted tab-nums">${p.cat} • ${p.unit} • ₹${p.price}</div>
+                </div>
+                <div class="row" style="flex-shrink:0;">
+                  <button type="button" id="pst_${p.id}" onclick="cyclePantry('${p.id}')" class="st-btn ${cls}">${lbl}</button>
+                  ${p.custom ? `<button type="button" onclick="delPantry('${p.id}')" class="muted bold" style="padding:4px 6px;">✕</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between"><h2 class="h2">🛒 Weekly Shopping Cart</h2><button type="button" onclick="clearBoughtCart()" class="xs xbold" style="color:var(--coral)">Clear Bought</button></div>
+          <div class="grid-4 tab-nums xxs" style="text-align:center;">
+            <div class="card-alt" style="padding:6px;"><div class="muted">WEEKLY</div><b>₹${cartTot}</b></div>
+            <div class="card-alt" style="padding:6px;"><div class="muted">LEFT</div><b style="color:var(--emerald)">₹${cartRem}</b></div>
+            <div class="card-alt" style="padding:6px;"><div class="muted">MONTHLY</div><b>₹${Math.round(cartTot*4.3)}</b></div>
+            <div class="card-alt" style="padding:6px;"><div class="muted">DAILY</div><b>₹${Math.round(cartTot/7)}/d</b></div>
+          </div>
+          ${!S.cart.length ? `<div class="xs muted" style="text-align:center;padding:12px;">Cart empty. Tap "Sync Low/Out" above!</div>` : S.cart.map((c, i) => `
+            <div class="card-alt row-between list-item" style="padding:8px;">
+              <label class="row" style="min-width:0;flex:1;cursor:pointer;">
+                <input type="checkbox" ${c.bought?'checked':''} onchange="S.cart[${i}].bought=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" />
+                <span class="xs bold trunc" style="${c.bought?'text-decoration:line-through;opacity:0.5;':''}">${c.name}</span>
+              </label>
+              <div class="row tab-nums" style="flex-shrink:0;gap:4px;">
+                <input type="number" min="1" value="${c.qty}" onchange="S.cart[${i}].qty=Math.max(1,Number(this.value)); queueSave(); render();" class="set-inp" style="width:40px;" />
+                <input type="number" min="0" value="${c.price}" onchange="S.cart[${i}].price=Math.max(0,Number(this.value)); queueSave(); render();" class="set-inp" style="width:54px;" />
+                <button type="button" onclick="S.cart.splice(${i},1); queueSave(); render();" class="muted bold" style="padding:4px;">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between"><h2 class="h2">🥣 Sunday Batch-Prep</h2><span class="xs xbold tab-nums" style="color:var(--emerald)">${bpDone}/${BATCH_PREP.length}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((bpDone/BATCH_PREP.length)*100)}%;background:var(--emerald);"></div></div>
+          ${BATCH_PREP.map((t, i) => `<label class="card-alt row xs" style="cursor:pointer;padding:8px 10px;"><input type="checkbox" ${S.batchPrep[i]?'checked':''} onchange="S.batchPrep[${i}]=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" /><span style="${S.batchPrep[i]?'text-decoration:line-through;opacity:0.6;':''}">${t}</span></label>`).join('')}
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">💰 Veg Protein Cost (₹ per 10g Protein)</h2>
+          ${PROTEIN_RANKS.map(r => `<div class="card-alt row-between xs tab-nums" style="padding:8px 10px;"><span class="bold">${r[0]}</span><b style="color:var(--emerald)">₹${r[1].toFixed(1)}</b></div>`).join('')}
+        </div>
+      `;
+    }
+
+    function cyclePantry(id) {
+      const p = S.pantry.find(x => x.id === id); if (!p) return;
+      p.status = p.status === 'in' ? 'low' : (p.status === 'low' ? 'out' : 'in');
+      queueSave();
+      const btn = document.getElementById(`pst_${id}`);
+      if (btn) {
+        btn.className = `st-btn ${p.status==='in'?'st-in':(p.status==='low'?'st-low':'st-out')}`;
+        btn.textContent = p.status==='in'?'In Stock':(p.status==='low'?'Low':'Out');
+      }
+      const st = pantryStats();
+      const a = document.getElementById('kpIn'), b = document.getElementById('kpLow'), c = document.getElementById('kpRs');
+      if (a) a.textContent = st.inC; if (b) b.textContent = st.lowOut; if (c) c.textContent = `₹${st.reorder}`;
+    }
+    function openAddPantryModal() {
+      openSheet(`
+        <div class="row-between"><h2 class="h2">🧺 Add Custom Pantry Item</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <form onsubmit="saveCustomPantry(event)" class="stack-sm">
+          <input id="cpName" class="inp" placeholder="Item Name (e.g. Sprouted Ragi)" required />
+          <select id="cpCat" class="inp">${PANTRY_CATS.filter(c=>c!=='All').map(c=>`<option>${c}</option>`).join('')}</select>
+          <div class="grid-2"><input id="cpUnit" class="inp" value="500g" required /><input id="cpPrice" type="number" class="inp" value="100" required /></div>
+          <button type="submit" class="btn btn-primary btn-full">Add to Pantry ✓</button>
+        </form>
+      `);
+    }
+    function saveCustomPantry(e) {
+      e.preventDefault();
+      S.pantry.unshift({ id: 'cp_' + Date.now(), name: document.getElementById('cpName').value.trim(), cat: document.getElementById('cpCat').value, unit: document.getElementById('cpUnit').value.trim(), price: Number(document.getElementById('cpPrice').value)||0, status: 'in', custom: true });
+      queueSave(); closeSheet(); render(); toast('Added to pantry!');
+    }
+    function delPantry(id) { S.pantry = S.pantry.filter(x => x.id !== id); queueSave(); render(); }
+    function syncLowToCart() {
+      let added = 0;
+      S.pantry.filter(p => p.status !== 'in').forEach(p => {
+        if (!S.cart.some(c => c.name.toLowerCase() === p.name.toLowerCase())) {
+          S.cart.push({ id: 'c_' + p.id + '_' + Date.now(), name: p.name, qty: 1, unit: p.unit, price: p.price, bought: false });
+          added++;
+        }
+      });
+      queueSave(); render(); toast(added ? `Synced ${added} items to Cart!` : 'All Low/Out items already in Cart');
+    }
+    function clearBoughtCart() { S.cart = S.cart.filter(c => !c.bought); queueSave(); render(); toast('Cleared bought items'); }
+
+    /***************************************************************************
+     * 10. TAB 3: WORKOUT (ALL 9 MEN'S SPLITS + rAF LOGGER + REST TIMER)
+     ***************************************************************************/
+    function activeExs() {
+      const sp = SPLITS[S.activeSplit] || SPLITS.ppl6;
+      const d = sp.days[S.dayIdx] || sp.days[0];
+      return S.busyMin ? d.exs.slice(0, 3) : d.exs;
+    }
+    function ensureSets(e) {
+      if (!S.sets[e.id] || !S.sets[e.id].length) {
+        const pr = S.prs[e.id];
+        S.sets[e.id] = Array.from({ length: e.s }, () => ({ kg: pr ? pr.w : '', reps: parseInt(e.r) || 10, done: false }));
+      }
+      return S.sets[e.id];
+    }
+    function calcVol() {
+      let vol = 0, cnt = 0;
+      activeExs().forEach(e => (S.sets[e.id] || []).forEach(s => { if (s.done) { cnt++; vol += (Number(s.kg)||0) * (Number(s.reps)||0); } }));
+      return { vol, cnt };
+    }
+
+    function renderGym() {
+      const sp = SPLITS[S.activeSplit] || SPLITS.ppl6;
+      const day = sp.days[S.dayIdx] || sp.days[0];
+      const exs = activeExs(), st = calcVol();
+      const doneSet = new Set(S.workoutHistory.map(w => `${w.sk}_${w.di}`));
+
+      return `
+        <div class="card row-between" style="padding:10px;">
+          <select onchange="S.activeSplit=this.value; S.dayIdx=0; queueSave(); render();" class="inp xs bold" style="flex:1;">
+            ${Object.entries(SPLITS).map(([k, v]) => `<option value="${k}" ${S.activeSplit===k?'selected':''}>${v.name}</option>`).join('')}
+          </select>
+          <label class="row xxs xbold card-alt" style="padding:8px;cursor:pointer;flex-shrink:0;">
+            <input type="checkbox" ${S.busyMin?'checked':''} onchange="S.busyMin=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" />
+            <span>⚡ Min</span>
+          </label>
+        </div>
+        <div class="hscroll">
+          ${sp.days.map((d, i) => `<button type="button" onclick="S.dayIdx=${i}; queueSave(); render();" class="chip ${i===S.dayIdx?'active':''}" style="min-width:52px;text-align:center;"><div>${d.sh}</div><div class="xxs">${doneSet.has(`${S.activeSplit}_${i}`)?'✓':'•'}</div></button>`).join('')}
+        </div>
+        <div class="hero-card stack-sm">
+          <div class="row-between">
+            <div><div class="xxs xbold" style="color:#A7F3D0;">${day.sh} • ${S.busyMin?'20m Min':'60m'}</div><div class="h1">${day.t}</div></div>
+            <div style="text-align:right;" class="tab-nums"><div class="xxs" style="color:#A7F3D0;">VOLUME</div><div id="liveVol" class="h2">${st.vol.toLocaleString()} kg</div></div>
+          </div>
+          ${!woActive ? `<button type="button" onclick="startWo()" class="btn btn-full" style="background:#fff;color:#065F46;">▶ START WORKOUT</button>` : `
+            <div class="row">
+              <div class="row-between" style="flex:1;background:rgba(0,0,0,0.28);padding:8px 12px;border-radius:10px;"><span class="xxs bold" style="color:#A7F3D0;">CLOCK</span><span id="woClock" class="h3 tab-nums">${fmtClock(woElapsed)}</span></div>
+              <button type="button" onclick="toggleWoPause()" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;">${woPaused?'Resume':'Pause'}</button>
+              <button type="button" onclick="finishWo()" class="btn btn-sm" style="background:#fff;color:#065F46;">FINISH ✓</button>
+            </div>
+          `}
+        </div>
+        <div class="stack-sm">
+          ${exs.map((e, i) => {
+            const sets = ensureSets(e), pr = S.prs[e.id];
+            return `
+              <div class="card stack-sm list-item">
+                <div class="row-between">
+                  <div><div class="xxs xbold" style="color:var(--emerald)">${e.m} • ${e.s}×${e.r} • ${e.rir}</div><div class="h3">${i+1}. ${e.n}</div></div>
+                  ${pr ? `<span class="pill pill-am tab-nums">🏆 ${pr.w}×${pr.r}</span>` : ''}
+                </div>
+                <details class="xxs muted"><summary class="bold" style="cursor:pointer;">Form Cue (Rest ${e.rst}s)</summary><p style="margin:4px 0 0;">${e.cue}</p></details>
+                <div class="stack-sm" style="gap:5px;">
+                  ${sets.map((s, si) => `
+                    <div id="sr_${e.id}_${si}" class="set-row ${s.done?'done':''}">
+                      <span class="xs xbold tab-nums" style="text-align:center;">${si+1}</span>
+                      <span class="xxs muted trunc tab-nums">${pr?`${pr.w}×${pr.r}`:e.r}</span>
+                      <input type="number" step="2.5" value="${s.kg}" placeholder="kg" oninput="patchSet('${e.id}',${si},'kg',this.value)" class="set-inp tab-nums" />
+                      <input type="number" value="${s.reps}" placeholder="10" oninput="patchSet('${e.id}',${si},'reps',this.value)" class="set-inp tab-nums" />
+                      <button type="button" onclick="toggleSet('${e.id}',${si},${e.rst})" class="set-chk">✓</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="row-between">
+                  <button type="button" onclick="addSet('${e.id}')" class="xs xbold" style="color:var(--emerald)">+ Add Set</button>
+                  <button type="button" onclick="remSet('${e.id}')" class="xs muted bold">- Set</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function startWo() { woActive = true; woPaused = false; woElapsed = 0; woStartMs = performance.now(); ensureRaf(); render(); toast('Workout live!'); }
+    function toggleWoPause() {
+      if (!woPaused) { woElapsed += Math.floor((performance.now() - woStartMs) / 1000); woPaused = true; }
+      else { woStartMs = performance.now(); woPaused = false; ensureRaf(); }
+      render();
+    }
+    function patchSet(id, si, f, v) {
+      if (!S.sets[id]) return;
+      S.sets[id][si][f] = v === '' ? '' : Number(v);
+      queueSave();
+      const lv = document.getElementById('liveVol'); if (lv) lv.textContent = `${calcVol().vol.toLocaleString()} kg`;
+    }
+    function toggleSet(id, si, rst) {
+      if (!woActive) startWo();
+      const s = S.sets[id][si]; s.done = !s.done;
+      const row = document.getElementById(`sr_${id}_${si}`);
+      if (row) row.classList.toggle('done', s.done);
+      if (s.done) {
+        const kg = Number(s.kg) || 0, reps = Number(s.reps) || 0, prev = S.prs[id];
+        if (kg > 0 && kg * (1 + reps / 30) > (prev ? prev.w * (1 + prev.r / 30) : 0)) {
+          S.prs[id] = { w: kg, r: reps };
+          toast(`🏆 New PR! ${kg}kg × ${reps}`);
+        }
+        startRest(rst || 60);
+      }
+      const lv = document.getElementById('liveVol'); if (lv) lv.textContent = `${calcVol().vol.toLocaleString()} kg`;
+      queueSave();
+    }
+    function addSet(id) { const a = S.sets[id] || []; const l = a[a.length - 1] || { kg: '', reps: 10 }; a.push({ kg: l.kg, reps: l.reps, done: false }); S.sets[id] = a; queueSave(); render(); }
+    function remSet(id) { if (S.sets[id] && S.sets[id].length > 1) { S.sets[id].pop(); queueSave(); render(); } }
+    function startRest(sec) { restDur = sec; restEndMs = performance.now() + sec * 1000; restOn = true; document.getElementById('restBar').classList.remove('hidden'); ensureRaf(); }
+    function adjRest(d) { restEndMs = Math.max(performance.now() + 5000, restEndMs + d * 1000); restDur = Math.max(restDur, Math.ceil((restEndMs - performance.now()) / 1000)); }
+    function stopRest() { restOn = false; document.getElementById('restBar').classList.add('hidden'); }
+    function finishWo() {
+      const dur = woPaused ? woElapsed : (woElapsed + Math.floor((performance.now() - woStartMs) / 1000));
+      const sp = SPLITS[S.activeSplit], d = sp.days[S.dayIdx], st = calcVol();
+      S.workoutHistory.unshift({ date: todayISO(), sk: S.activeSplit, di: S.dayIdx, name: `${d.t} (${sp.name.split(' ')[0]})`, dur, vol: st.vol, sets: st.cnt, kcal: Math.max(90, Math.round((dur/60)*6.5)) });
+      activeExs().forEach(e => (S.sets[e.id] || []).forEach(s => s.done = false));
+      woActive = false; woPaused = false; woElapsed = 0; stopRest(); S.votes++; flushSave(); setSub('history'); toast('Workout saved! 🏆');
+    }
+
+    function renderPrograms() {
+      return `<div class="stack-sm">${Object.entries(SPLITS).map(([k, v]) => `
+        <div class="card row-between">
+          <div><div class="h3">${v.name}</div><div class="xxs muted">${v.days.map(d=>d.t).slice(0,5).join(' • ')}</div></div>
+          <button type="button" onclick="S.activeSplit='${k}'; S.dayIdx=0; queueSave(); setSub('gym');" class="btn btn-sm ${S.activeSplit===k?'btn-primary':'btn-alt'}">${S.activeSplit===k?'Active ✓':'Select'}</button>
+        </div>
+      `).join('')}</div>`;
+    }
+    function renderCardio() {
+      const cm = {
+        beginner: ['4–5 km/h • Inc 5–7 • 15–20m','Res 4–6 • 15–20m','Lvl 4–6 • 10–15m'],
+        intermediate: ['5–6.5 km/h • Inc 8–10 • 20–30m','Res 6–9 • 20–30m','Lvl 7–9 • 20–25m'],
+        advanced: ['6–8 km/h • Inc 10–15 • 30–40m','Res 9–12 • 30–40m','Lvl 10–14 • 25–30m']
+      }[S.cardioLvl];
+      return `
+        <div class="card stack-sm">
+          <h2 class="h2">🏃 Men's Post-Workout Cardio</h2>
+          <div class="grid-3">${['beginner','intermediate','advanced'].map(k => `<button type="button" onclick="S.cardioLvl='${k}'; queueSave(); render();" class="chip ${S.cardioLvl===k?'active':''}" style="text-transform:capitalize;text-align:center;">${k}</button>`).join('')}</div>
+          <div class="card-alt xs"><b>Treadmill:</b> ${cm[0]}</div>
+          <div class="card-alt xs"><b>Bike:</b> ${cm[1]}</div>
+          <div class="card-alt xs"><b>Stairmaster:</b> ${cm[2]}</div>
+        </div>
+        <div class="card stack-sm xs">
+          <h2 class="h2">📈 12-Week Progression Plan</h2>
+          <div class="card-alt"><b>Wk 1–2:</b> Establish working weights &amp; clean form</div>
+          <div class="card-alt"><b>Wk 3–4:</b> Add 1–2 reps within target range</div>
+          <div class="card-alt"><b>Wk 5–6:</b> Increase load 2.5–5% on compounds</div>
+          <div class="card-alt"><b>Wk 7:</b> Maintain load, focus on slow tempo</div>
+          <div class="card-alt"><b>Wk 8–9:</b> Add +1 working set to main lifts</div>
+          <div class="card-alt"><b>Wk 10–11:</b> Push intensity (1–2 RIR)</div>
+          <div class="card-alt"><b>Wk 12:</b> Smart Deload (reduce volume 30–40%)</div>
+        </div>
+      `;
+    }
+    function renderWoHistory() {
+      return `
+        <div class="card stack-sm">
+          <h2 class="h2">📜 Logged Workouts (${S.workoutHistory.length})</h2>
+          ${!S.workoutHistory.length ? `<div class="xs muted" style="text-align:center;padding:16px;">No workouts logged yet.</div>` : S.workoutHistory.map(w => `
+            <div class="card-alt row-between xs tab-nums">
+              <div><div class="xbold">${w.name}</div><div class="xxs muted">${w.date} • ${fmtClock(w.dur)} • ${w.kcal} kcal</div></div>
+              <b style="color:var(--emerald)">${(w.vol||0).toLocaleString()} kg</b>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /***************************************************************************
+     * 11. TAB 4: LABS, RECOVERY, PROGRESS PHOTOS & REMARKS
+     ***************************************************************************/
+    function calcBF(sex, h, n, w, hip) {
+      if (h <= 0) return 20;
+      const bf = sex === 'female' ? (495 / (1.29579 - 0.35004 * Math.log10(Math.max(1, w + hip - n)) + 0.221 * Math.log10(h)) - 450) : (495 / (1.0324 - 0.19077 * Math.log10(Math.max(1, w - n)) + 0.15456 * Math.log10(h)) - 450);
+      return Math.max(4, Math.min(48, Number(bf.toFixed(1))));
+    }
+
+    function renderBodyMacros() {
+      const p = S.profile, w = curWeight();
+      const bf = calcBF(p.sex, p.height, p.neck||38, p.waist||86, p.hip||96);
+      const fatM = Number((w * bf / 100).toFixed(1)), leanM = Number((w - fatM).toFixed(1));
+      const tBF = p.targetBF || 15, projW = Number((leanM / (1 - tBF / 100)).toFixed(1)), lose = Number(Math.max(0, w - projW).toFixed(1));
+      const bmr = Math.round(10 * w + 6.25 * p.height - 5 * p.age + (p.sex==='female'?-161:5));
+      const tdee = Math.round(bmr * Number(p.activity || 1.55));
+      const adj = { aggressive:-1000, steady:-500, mild:-250, maintain:0, gain:250 }[p.goal] ?? -500;
+      const kcal = Math.max(1300, tdee + adj);
+      const dt = S.macros.dietType || 'balanced';
+      const pro = Math.round(w * (dt==='high_pro'?2.4:2.0));
+      const fat = Math.round((kcal * (dt==='low_fat'?0.2:dt==='low_carb'?0.5:0.25)) / 9);
+      const carbs = Math.max(40, Math.round((kcal - pro*4 - fat*9) / 4));
+
+      return `
+        <div class="card stack-sm">
+          <h2 class="h2">📏 US Navy Body Fat Lab</h2>
+          <div class="grid-4 xs">
+            <div><label class="xxs muted">Wt(kg)</label><input type="number" step="0.1" value="${w}" onchange="S.profile.startWeight=Number(this.value); queueSave(); render();" class="inp tab-nums" /></div>
+            <div><label class="xxs muted">Ht(cm)</label><input type="number" value="${p.height}" onchange="S.profile.height=Number(this.value); queueSave(); render();" class="inp tab-nums" /></div>
+            <div><label class="xxs muted">Neck</label><input type="number" step="0.5" value="${p.neck||38}" onchange="S.profile.neck=Number(this.value); queueSave(); render();" class="inp tab-nums" /></div>
+            <div><label class="xxs muted">Waist</label><input type="number" step="0.5" value="${p.waist||86}" onchange="S.profile.waist=Number(this.value); queueSave(); render();" class="inp tab-nums" /></div>
+          </div>
+          <div class="card-alt row" style="gap:14px;">
+            <div class="bf-grid">${Array.from({length:100},(_,i)=>`<div class="bf-cell" style="background:${i<Math.round(bf)?'var(--amber)':'var(--emerald)'};"></div>`).join('')}</div>
+            <div class="tab-nums stack-sm" style="gap:4px;">
+              <div style="font-size:22px;font-weight:900;">${bf}% <span class="xs muted">BF</span></div>
+              <div class="xs"><b style="color:var(--amber)">■ Fat: ${fatM}kg</b><br/><b style="color:var(--emerald)">■ Lean: ${leanM}kg</b></div>
+              <div class="xxs muted">100 squares = 1% each</div>
+            </div>
+          </div>
+          <div class="hscroll">${[35,30,25,20,15,12,8].map(l => `<button type="button" onclick="S.profile.targetBF=${l}; queueSave(); render();" class="chip ${tBF===l?'active':''}">${l}%</button>`).join('')}</div>
+          <div class="xs xbold tab-nums" style="color:var(--emerald)">Target ${tBF}% → Lose ~${lose} kg fat (Projected: ${projW} kg)</div>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">🧮 Mifflin-St Jeor Macro Calculator</h2>
+          <div class="grid-2">
+            <select onchange="S.profile.activity=Number(this.value); queueSave(); render();" class="inp xs">
+              <option value="1.2" ${p.activity==1.2?'selected':''}>Sedentary</option>
+              <option value="1.375" ${p.activity==1.375?'selected':''}>Light (1-3d)</option>
+              <option value="1.55" ${p.activity==1.55?'selected':''}>Moderate (3-5d)</option>
+              <option value="1.725" ${p.activity==1.725?'selected':''}>Very Active (6-7d)</option>
+            </select>
+            <select onchange="S.profile.goal=this.value; queueSave(); render();" class="inp xs">
+              <option value="mild" ${p.goal==='mild'?'selected':''}>-0.25 kg/wk</option>
+              <option value="steady" ${p.goal==='steady'?'selected':''}>-0.5 kg/wk</option>
+              <option value="aggressive" ${p.goal==='aggressive'?'selected':''}>-1.0 kg/wk</option>
+              <option value="maintain" ${p.goal==='maintain'?'selected':''}>Maintain</option>
+              <option value="gain" ${p.goal==='gain'?'selected':''}>+0.25 kg/wk</option>
+            </select>
+          </div>
+          <div class="hscroll">${[['balanced','Balanced'],['low_fat','Low Fat'],['low_carb','Low Carb'],['high_pro','High Pro']].map(([k,l]) => `<button type="button" onclick="S.macros.dietType='${k}'; queueSave(); render();" class="chip ${dt===k?'active':''}">${l}</button>`).join('')}</div>
+          <div class="grid-4 tab-nums" style="text-align:center;">
+            <div class="card-alt"><div class="xxs muted">KCAL</div><b>${kcal}</b></div>
+            <div class="card-alt"><div class="xxs muted">PRO</div><b style="color:var(--emerald)">${pro}g</b></div>
+            <div class="card-alt"><div class="xxs muted">CARBS</div><b style="color:var(--sky)">${carbs}g</b></div>
+            <div class="card-alt"><div class="xxs muted">FAT</div><b style="color:var(--amber)">${fat}g</b></div>
+          </div>
+          <button type="button" onclick="S.macros={...S.macros,kcal:${kcal},pro:${pro},carbs:${carbs},fat:${fat}}; flushSave(); toast('Applied to Profile!');" class="btn btn-primary btn-full">Apply to Profile ✓</button>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">🗺️ 9-Step Fat-Loss Roadmap</h2>
+          ${ROADMAP_9.map((r, i) => `<label class="card-alt row xs" style="cursor:pointer;padding:8px;"><input type="checkbox" ${S.roadmap[i]?'checked':''} onchange="S.roadmap[${i}]=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" /><span>${r}</span></label>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderRecovery() {
+      const l = dayLog();
+      const score = Math.min(100, Math.round((l.sleep>=7?40:(l.sleep/7)*40) + (l.water>=3?30:(l.water/3)*30) + (l.steps>=8000?30:(l.steps/8000)*30)));
+      const doneAudit = Object.values(S.audit).filter(Boolean).length;
+      const rems = {
+        bloating: '• Basil Tea, Fennel (Saunf) Tea, or Ginger Tea.\n• Eat slowly, sit upright, avoid fizzy drinks.',
+        constipation: '• Warm Lemon Water on waking, Prune/Aloe juice.\n• Use a toilet footstool to raise knees above hips.',
+        reflux: '• Chamomile, Ginger, or Licorice Root tea.\n• Smaller meals; avoid lying down right after eating.'
+      };
+      return `
+        <div class="card row-between">
+          <div><h2 class="h2">🧘 Readiness Score</h2><div class="xxs muted">Sleep + Hydration + NEAT</div></div>
+          <div style="font-size:24px;font-weight:900;color:var(--emerald);" class="tab-nums">${score}/100</div>
+        </div>
+        <div class="grid-2">
+          <div class="card stack-sm">
+            <div class="h3">🧠 4-4-6 Stress Reset</div>
+            <div id="breathClock" class="h2 tab-nums" style="color:var(--emerald)">${breathOn?fmtClock(Math.ceil((breathEndMs-performance.now())/1000)):'10:00'}</div>
+            <div id="breathPhase" class="xxs muted bold">${breathOn?'Breathing...':'Inhale 4s • Hold 4s • Exhale 6s'}</div>
+            <button type="button" onclick="toggleBreath()" class="btn btn-sm btn-primary btn-full">${breathOn?'Stop':'Start 10m'}</button>
+          </div>
+          <div class="card stack-sm">
+            <div class="h3">🔄 Smart Deload</div>
+            <div class="xs bold tab-nums">Hard Weeks: ${S.deloadWks} ${S.deloadWks>=6?'⚠️':''}</div>
+            <div class="row"><button type="button" onclick="S.deloadWks++; queueSave(); render();" class="btn btn-sm btn-primary" style="flex:1;">+1 Wk</button><button type="button" onclick="S.deloadWks=1; queueSave(); render();" class="btn btn-sm btn-alt">↺</button></div>
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between"><h2 class="h2">🌱 30 Plants / Week (${S.plants.length}/30)</h2><button type="button" onclick="S.plants=[]; queueSave(); render();" class="xs xbold" style="color:var(--emerald)">Reset</button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            ${PLANTS_30.map(pl => {
+              const a = S.plants.includes(pl);
+              return `<button type="button" onclick="togglePlant('${pl}')" class="chip ${a?'active':''}" style="padding:5px 9px;">${a?'✓ ':'+ '}${pl}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">🍵 Natural Gut Remedies &amp; Super Seeds</h2>
+          <div class="grid-3">${[['bloating','Bloating'],['constipation','Constipation'],['reflux','Reflux']].map(([k,v]) => `<button type="button" onclick="remTab='${k}'; render();" class="chip ${remTab===k?'active':''}" style="text-align:center;">${v}</button>`).join('')}</div>
+          <div class="card-alt xs" style="white-space:pre-line;">${rems[remTab]}</div>
+          <div class="xxs muted"><b>Super Seeds:</b> Chia (soak 15m) • Flax (grind first) • Pumpkin (Magnesium) • Sesame (Bile flow) • Pomegranate (Antioxidants).</div>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">💊 Veg Supplements Protocol</h2>
+          ${S.supps.map((s, i) => `
+            <div class="card-alt row-between">
+              <label class="row" style="cursor:pointer;flex:1;">
+                <input type="checkbox" ${s.ok?'checked':''} onchange="S.supps[${i}].ok=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" />
+                <div><div class="xs xbold" style="${s.ok?'color:var(--emerald)':''}">${s.n}</div><div class="xxs muted">${s.how} • ${s.best}</div></div>
+              </label>
+              <input type="number" value="${s.days}" onchange="S.supps[${i}].days=Number(this.value); queueSave();" class="set-inp tab-nums" style="width:46px;" />
+            </div>
+          `).join('')}
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between"><h2 class="h2">📋 28-Point Habit Audit</h2><span class="pill pill-em tab-nums">${doneAudit}/28</span></div>
+          ${AUDIT_PILLARS.map((p, pi) => `
+            <details class="card-alt">
+              <summary class="xs xbold" style="cursor:pointer;">${p.t}</summary>
+              <div class="stack-sm" style="margin-top:8px;">
+                ${p.items.map((it, ii) => {
+                  const k = `${pi}_${ii}`;
+                  return `<label class="row xs" style="cursor:pointer;"><input type="checkbox" ${S.audit[k]?'checked':''} onchange="S.audit['${k}']=this.checked; queueSave(); render();" style="accent-color:var(--emerald);" /><span>${it}</span></label>`;
+                }).join('')}
+              </div>
+            </details>
+          `).join('')}
+        </div>
+      `;
+    }
+    function toggleBreath() {
+      if (breathOn) { breathOn = false; render(); return; }
+      breathDur = 600; breathEndMs = performance.now() + 600000; breathOn = true; ensureRaf(); render();
+    }
+    function togglePlant(p) { const i = S.plants.indexOf(p); if (i >= 0) S.plants.splice(i, 1); else S.plants.push(p); queueSave(); render(); }
+
+    /* ==================== MY PROGRESS PHOTOS (INDEXEDDB + FALLBACK) ==================== */
+    async function hydratePhotos() {
+      for (const m of S.photoMeta) {
+        if (!photoCache[m.id]) {
+          const d = await idbGet(IDB_PHOTO_STORE, m.id);
+          if (d) photoCache[m.id] = d;
+          else if (MEM_STORE.photos[m.id]) photoCache[m.id] = MEM_STORE.photos[m.id];
+        }
+      }
+      if (tab === 'labs' && sub.labs === 'photos') render();
+    }
+
+    function compressPhoto(file) {
+      return new Promise((res, rej) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 800;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            res(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = rej;
+          img.src = ev.target.result;
+        };
+        reader.onerror = rej;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openAddPhotoModal() {
+      openSheet(`
+        <div class="row-between"><h2 class="h2">📸 Add Progress Photo</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <form onsubmit="saveProgressPhoto(event)" class="stack-sm">
+          <label class="card-alt stack-sm" style="text-align:center;cursor:pointer;padding:18px;border:2px dashed var(--emerald);">
+            <span class="h2">📷 Tap to Pick or Take Photo</span>
+            <span id="phFileLbl" class="xxs muted">Auto-compressed to max 800px (JPEG 0.78)</span>
+            <input id="phFile" type="file" accept="image/*" onchange="document.getElementById('phFileLbl').textContent=this.files[0]?this.files[0].name:'Selected'" class="hidden" required />
+          </label>
+          <div class="grid-3">
+            <div><label class="xxs muted">Date</label><input id="phDate" type="date" value="${todayISO()}" class="inp xs" required /></div>
+            <div><label class="xxs muted">Weight (kg)</label><input id="phWt" type="number" step="0.1" value="${curWeight()}" class="inp xs tab-nums" required /></div>
+            <div><label class="xxs muted">Waist (cm)</label><input id="phWaist" type="number" step="0.5" value="${S.profile.waist||86}" class="inp xs tab-nums" required /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="xxs muted">Pose</label><select id="phPose" class="inp xs"><option>Front</option><option>Side</option><option>Back</option><option>Flex</option></select></div>
+            <div><label class="xxs muted">Note</label><input id="phNote" class="inp xs" placeholder="e.g. Morning fasted" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Save Photo ✓</button>
+        </form>
+      `);
+    }
+
+    async function saveProgressPhoto(e) {
+      e.preventDefault();
+      const file = document.getElementById('phFile').files[0];
+      if (!file) { toast('Please pick a photo'); return; }
+      try {
+        const dataUrl = await compressPhoto(file);
+        const id = 'ph_' + Date.now();
+        const meta = {
+          id,
+          date: document.getElementById('phDate').value || todayISO(),
+          weight: Number(document.getElementById('phWt').value) || curWeight(),
+          waist: Number(document.getElementById('phWaist').value) || 0,
+          pose: document.getElementById('phPose').value || 'Front',
+          note: document.getElementById('phNote').value.trim()
+        };
+        photoCache[id] = dataUrl;
+        MEM_STORE.photos[id] = dataUrl;
+        await idbPut(IDB_PHOTO_STORE, id, dataUrl);
+        S.photoMeta.unshift(meta);
+        S.votes++;
+        flushSave();
+        closeSheet();
+        if (tab === 'labs') setSub('photos'); else render();
+        toast('Progress photo saved!');
+      } catch {
+        toast('Could not process photo');
+      }
+    }
+
+    function openLightbox(id) {
+      const m = S.photoMeta.find(x => x.id === id); if (!m) return;
+      const src = photoCache[id] || '';
+      openSheet(`
+        <div class="row-between"><h2 class="h2">${m.pose} • ${m.date}</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        ${src ? `<img src="${src}" style="width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#000;" />` : `<div class="card-alt xs muted" style="text-align:center;padding:30px;">Image stored locally</div>`}
+        <div class="row-between xs tab-nums"><span><b>${m.weight} kg</b> • Waist: <b>${m.waist} cm</b></span><span class="muted">${m.note || ''}</span></div>
+        <button type="button" onclick="deletePhoto('${id}')" class="btn btn-coral btn-full">Delete Photo</button>
+      `);
+    }
+
+    async function deletePhoto(id) {
+      S.photoMeta = S.photoMeta.filter(x => x.id !== id);
+      delete photoCache[id];
+      delete MEM_STORE.photos[id];
+      await idbDel(IDB_PHOTO_STORE, id);
+      if (cmpA === id) cmpA = '';
+      if (cmpB === id) cmpB = '';
+      flushSave(); closeSheet(); render(); toast('Photo deleted');
+    }
+
+    function renderPhotos() {
+      const list = S.photoMeta.filter(p => photoPose === 'All' || p.pose === photoPose);
+      if (S.photoMeta.length >= 2) {
+        if (!cmpA || !S.photoMeta.some(x => x.id === cmpA)) cmpA = S.photoMeta[S.photoMeta.length - 1].id;
+        if (!cmpB || !S.photoMeta.some(x => x.id === cmpB)) cmpB = S.photoMeta[0].id;
+      }
+      const pA = S.photoMeta.find(x => x.id === cmpA);
+      const pB = S.photoMeta.find(x => x.id === cmpB);
+      let cmpHtml = '';
+      if (pA && pB && pA.id !== pB.id) {
+        const wD = (pB.weight - pA.weight).toFixed(1);
+        const waD = (pB.waist - pA.waist).toFixed(1);
+        const days = Math.abs(Math.round((new Date(pB.date) - new Date(pA.date)) / 86400000));
+        cmpHtml = `
+          <div class="card stack-sm">
+            <h2 class="h2">🔀 Before &amp; After Comparison</h2>
+            <div class="grid-2">
+              <select onchange="cmpA=this.value; render();" class="inp xxs">${S.photoMeta.map(x=>`<option value="${x.id}" ${x.id===cmpA?'selected':''}>Before: ${x.date} (${x.weight}kg)</option>`).join('')}</select>
+              <select onchange="cmpB=this.value; render();" class="inp xxs">${S.photoMeta.map(x=>`<option value="${x.id}" ${x.id===cmpB?'selected':''}>After: ${x.date} (${x.weight}kg)</option>`).join('')}</select>
+            </div>
+            <div class="grid-2">
+              <div><img src="${photoCache[pA.id]||''}" class="photo-thumb" onclick="openLightbox('${pA.id}')" /><div class="xxs muted tab-nums" style="text-align:center;margin-top:4px;">${pA.date} • ${pA.weight}kg</div></div>
+              <div><img src="${photoCache[pB.id]||''}" class="photo-thumb" onclick="openLightbox('${pB.id}')" /><div class="xxs muted tab-nums" style="text-align:center;margin-top:4px;">${pB.date} • ${pB.weight}kg</div></div>
+            </div>
+            <div class="grid-3 tab-nums xxs" style="text-align:center;">
+              <div class="card-alt"><div class="muted">WEIGHT Δ</div><b style="color:${Number(wD)<=0?'var(--emerald)':'var(--amber)'}">${Number(wD)>0?'+':''}${wD} kg</b></div>
+              <div class="card-alt"><div class="muted">WAIST Δ</div><b style="color:${Number(waD)<=0?'var(--emerald)':'var(--amber)'}">${Number(waD)>0?'+':''}${waD} cm</b></div>
+              <div class="card-alt"><div class="muted">SPAN</div><b>${days} days</b></div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="row-between">
+          <div><h2 class="h2">📸 My Progress Photos</h2><div class="xxs muted">Stored offline in IndexedDB (compressed)</div></div>
+          <button type="button" onclick="openAddPhotoModal()" class="btn btn-primary btn-sm">+ Add Photo</button>
+        </div>
+        ${cmpHtml}
+        <div class="hscroll">${PHOTO_POSES.map(p => `<button type="button" onclick="photoPose='${p}'; render();" class="chip ${photoPose===p?'active':''}">${p}</button>`).join('')}</div>
+        ${!list.length ? `<div class="card xs muted" style="text-align:center;padding:24px;">No progress photos yet. Tap <b>+ Add Photo</b> to capture your starting point!</div>` : `
+          <div class="grid-2">
+            ${list.map(m => `
+              <div class="photo-card">
+                <img src="${photoCache[m.id]||''}" class="photo-thumb" onclick="openLightbox('${m.id}')" />
+                <div style="padding:8px;" class="tab-nums">
+                  <div class="row-between xxs xbold"><span>${m.pose}</span><span style="color:var(--emerald)">${m.weight} kg</span></div>
+                  <div class="xxs muted">${m.date} • ${m.waist}cm</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    /* ==================== REMARKS & ACTION JOURNAL ==================== */
+    function openAddRemarkModal() {
+      openSheet(`
+        <div class="row-between"><h2 class="h2">📝 Add Remark / Action</h2><button type="button" onclick="closeSheet()" class="btn-icon">✕</button></div>
+        <form onsubmit="saveRemark(event)" class="stack-sm">
+          <div class="grid-2">
+            <div><label class="xxs muted">Category</label><select id="rmCat" class="inp xs">${REMARK_CATS.filter(c=>c!=='All').map(c=>`<option>${c}</option>`).join('')}</select></div>
+            <div><label class="xxs muted">Mood</label><select id="rmMood" class="inp xs">${REMARK_MOODS.map(m=>`<option>${m}</option>`).join('')}</select></div>
+          </div>
+          <textarea id="rmText" class="inp" placeholder="Write your reflection, win, trigger, or note..." required></textarea>
+          <input id="rmAct" class="inp xs" placeholder="Optional follow-up Action Item (checkbox)" />
+          <button type="submit" class="btn btn-primary btn-full">Save Remark ✓</button>
+        </form>
+      `);
+    }
+
+    function saveRemark(e) {
+      e.preventDefault();
+      S.remarks.unshift({
+        id: 'rm_' + Date.now(),
+        date: todayISO(),
+        cat: document.getElementById('rmCat').value,
+        mood: document.getElementById('rmMood').value,
+        text: document.getElementById('rmText').value.trim(),
+        action: document.getElementById('rmAct').value.trim(),
+        done: false
+      });
+      S.votes++; flushSave(); closeSheet();
+      if (tab === 'labs') setSub('remarks'); else render();
+      toast('Remark saved!');
+    }
+
+    function renderRemarks() {
+      const tot = S.remarks.length;
+      const openA = S.remarks.filter(r => r.action && !r.done).length;
+      const doneA = S.remarks.filter(r => r.action && r.done).length;
+      const wins = S.remarks.filter(r => r.cat === 'Win').length;
+      const q = remarkSearch.toLowerCase();
+      const list = S.remarks.filter(r => (remarkCat === 'All' || r.cat === remarkCat) && (!q || r.text.toLowerCase().includes(q) || (r.action||'').toLowerCase().includes(q)));
+
+      return `
+        <div class="grid-4 tab-nums" style="text-align:center;">
+          <div class="card" style="padding:10px;"><div class="xxs muted bold">TOTAL</div><div class="h2">${tot}</div></div>
+          <div class="card" style="padding:10px;"><div class="xxs muted bold">OPEN</div><div class="h2" style="color:var(--amber)">${openA}</div></div>
+          <div class="card" style="padding:10px;"><div class="xxs muted bold">DONE</div><div class="h2" style="color:var(--emerald)">${doneA}</div></div>
+          <div class="card" style="padding:10px;"><div class="xxs muted bold">WINS</div><div class="h2" style="color:var(--sky)">${wins}</div></div>
+        </div>
+        <div class="row">
+          <input value="${remarkSearch}" oninput="remarkSearch=this.value; render();" class="inp" placeholder="🔍 Search remarks & actions..." />
+          <button type="button" onclick="openAddRemarkModal()" class="btn btn-primary btn-sm" style="flex-shrink:0;">+ Add</button>
+        </div>
+        <div class="hscroll">${REMARK_CATS.map(c => `<button type="button" onclick="remarkCat='${c}'; render();" class="chip ${remarkCat===c?'active':''}">${c}</button>`).join('')}</div>
+        ${!list.length ? `<div class="card xs muted" style="text-align:center;padding:22px;">No remarks yet. Log your wins, triggers, or action items!</div>` : `
+          <div class="stack-sm">
+            ${list.map(r => `
+              <div class="card stack-sm list-item">
+                <div class="row-between">
+                  <div class="row"><span class="pill pill-em">${r.cat}</span><span class="xxs bold">${r.mood}</span></div>
+                  <div class="row"><span class="xxs muted tab-nums">${r.date}</span><button type="button" onclick="S.remarks=S.remarks.filter(x=>x.id!=='${r.id}'); queueSave(); render();" class="muted bold">✕</button></div>
+                </div>
+                <div class="xs">${r.text}</div>
+                ${r.action ? `
+                  <label class="card-alt row xs" style="cursor:pointer;padding:8px;">
+                    <input type="checkbox" ${r.done?'checked':''} onchange="const it=S.remarks.find(x=>x.id==='${r.id}'); if(it){it.done=this.checked; queueSave(); render();}" style="accent-color:var(--emerald);" />
+                    <span style="${r.done?'text-decoration:line-through;opacity:0.6;':''}"><b>Action:</b> ${r.action}</span>
+                  </label>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function renderSettings() {
+      const p = S.profile;
+      return `
+        <div class="card stack-sm">
+          <h2 class="h2">⚡ Performance &amp; Safe-Boot Diagnostics</h2>
+          <label class="card-alt row-between xs bold" style="cursor:pointer;">
+            <span>Show Live 120Hz FPS Meter in Header</span>
+            <input type="checkbox" ${S.showFps?'checked':''} onchange="S.showFps=this.checked; updateFpsVisibility(); queueSave();" style="accent-color:var(--emerald);width:16px;height:16px;" />
+          </label>
+          <div class="card-alt xs tab-nums stack-sm" style="gap:4px;">
+            <div class="row-between"><span class="muted">LocalStorage:</span><b style="color:${storeHealth.ls?'var(--emerald)':'var(--amber)'}">${storeHealth.ls?'Active':'Fallback (MEM)'}</b></div>
+            <div class="row-between"><span class="muted">IndexedDB:</span><b style="color:${storeHealth.idb?'var(--emerald)':'var(--amber)'}">${storeHealth.idb?'Active':'Fallback (MEM)'}</b></div>
+            <div class="row-between"><span class="muted">Cookie / Memory:</span><b style="color:var(--emerald)">${storeHealth.ck?'OK':'N/A'} / Active</b></div>
+            <div class="row-between"><span class="muted">Last Saved:</span><b>${storeHealth.last || hhmm()}</b></div>
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">👤 Profile Editor</h2>
+          <form onsubmit="saveProfile(event)" class="stack-sm">
+            <div class="grid-2">
+              <div><label class="xxs muted">Name</label><input id="spName" value="${p.name}" class="inp" required /></div>
+              <div><label class="xxs muted">Age</label><input id="spAge" type="number" value="${p.age}" class="inp tab-nums" required /></div>
+            </div>
+            <div class="grid-3">
+              <div><label class="xxs muted">Wt (kg)</label><input id="spWt" type="number" step="0.1" value="${p.startWeight}" class="inp tab-nums" required /></div>
+              <div><label class="xxs muted">Goal (kg)</label><input id="spGW" type="number" step="0.1" value="${p.targetWeight}" class="inp tab-nums" required /></div>
+              <div><label class="xxs muted">Ht (cm)</label><input id="spHt" type="number" value="${p.height}" class="inp tab-nums" required /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Save Profile ✓</button>
+          </form>
+        </div>
+        <div class="card stack-sm">
+          <h2 class="h2">💾 Backup &amp; Account</h2>
+          <div class="grid-2">
+            <button type="button" onclick="exportJSON()" class="btn btn-alt">Export JSON</button>
+            <label class="btn btn-alt" style="cursor:pointer;">Import JSON<input type="file" accept=".json" onchange="importJSON(event)" class="hidden" /></label>
+          </div>
+          <div class="grid-2">
+            <button type="button" onclick="safeResetApp()" class="btn btn-amber">1-Tap Safe Reset</button>
+            <button type="button" onclick="S.session.loggedIn=false; clearCookie(); flushSave(); document.getElementById('appShell').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden');" class="btn btn-coral">Sign Out</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      S.profile.name = document.getElementById('spName').value.trim() || 'Athlete';
+      S.profile.age = Number(document.getElementById('spAge').value);
+      S.profile.startWeight = Number(document.getElementById('spWt').value);
+      S.profile.targetWeight = Number(document.getElementById('spGW').value);
+      S.profile.height = Number(document.getElementById('spHt').value);
+      flushSave(); render(); toast('Profile saved!');
+    }
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(S, null, 2));
+      a.download = `HealthifyVegOS_v8_${todayISO()}.json`; a.click(); toast('Backup exported!');
+    }
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { try { S = deepMergeState(JSON.parse(ev.target.result)); S.session.loggedIn = true; flushSave(); showShell(); toast('Backup restored!'); } catch { toast('Invalid JSON'); } };
+      r.readAsText(f);
+    }
+
+    window.onload = function () { boot(); };
+  </script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
+```
